@@ -94,7 +94,8 @@ router.get('/status', (req, res) => {
     environment: APP_ENV,
     network: TESTNET_PASSPHRASE,
     amount: TEST_AMOUNT,
-    ready: c.apiKey && c.wallet && c.seed && c.testnet,
+    ready: c.apiKey && c.wallet && c.seed && c.testnet && Boolean(loadStellar()),
+    sdkInstalled: Boolean(loadStellar()),
     apiConfigured: c.apiKey,
     walletConfigured: c.wallet,
     seedConfigured: c.seed
