@@ -221,6 +221,13 @@ async function connectPi() {
 async function onIncompletePaymentFound(payment) {
     const paymentId = payment?.identifier || payment?.paymentId;
     const txid = payment?.transaction?.txid;
+    if (paymentId && !txid) {
+        /* Payment was created but never paid: cancel it so the user can start a new one. */
+        try {
+            await fetch('/api/payments/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appState.accessToken || ''}` }, body: JSON.stringify({ paymentId }) });
+        } catch (cancelError) { console.warn('[SARA VIA] Could not cancel the unpaid payment.', cancelError); }
+        return;
+    }
     if (!paymentId || !txid) { console.warn('[SARA VIA] Incomplete payment requires manual review.', payment); return; }
     const response = await fetch('/api/payments/complete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paymentId, txid }) });
     const result = await response.json();
@@ -270,7 +277,7 @@ async function createPiPayment({ amount, memo, metadata = {} }) {
                     memo: memo || 'SARA VIA Luxury Travel Execution',
                     metadata: {
                         app: 'SARA VIA',
-                        environment: 'enterprise-testnet',
+                        environment: (window.location.hostname === 'testnet--saravia2.netlify.app' || window.__svSandbox) ? 'testnet' : 'mainnet',
                         timestamp: Date.now(),
                         ...metadata
                     }
@@ -278,21 +285,26 @@ async function createPiPayment({ amount, memo, metadata = {} }) {
                 {
                     onReadyForServerApproval: async (paymentId) => {
                         console.info('[SARA VIA Enterprise] Phase 1 - Approval Hook Triggered:', paymentId);
-                        
-                        const response = await fetch('/api/payments/approve', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appState.accessToken}` },
-                            body: JSON.stringify({ paymentId })
-                        });
-                        const payload = await response.json();
-                        if (!response.ok || !payload.success || !payload.approved) throw new Error(payload.error || 'Server-side Pi approval failed.');
+                        try {
+                            const response = await fetch('/api/payments/approve', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appState.accessToken}` },
+                                body: JSON.stringify({ paymentId })
+                            });
+                            const payload = await response.json();
+                            if (!response.ok || !payload.success || !payload.approved) throw new Error((payload.error || 'Server-side Pi approval failed.') + (payload.code ? ' [' + payload.code + ']' : ''));
+                        } catch (approvalError) {
+                            console.error('[SARA VIA Enterprise] Approval failed:', approvalError);
+                            showNotification(getErrorMessage(approvalError), 'error');
+                            reject(approvalError);
+                        }
                     },
 
                     onReadyForServerCompletion: async (paymentId, txid) => {
                         try {
                             const response = await fetch('/api/payments/complete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paymentId, txid }) });
                             const payload = await response.json();
-                            if (!response.ok || !payload.success || !payload.completed) throw new Error(payload.error || 'Server-side Pi completion failed.');
+                            if (!response.ok || !payload.success || !payload.completed) throw new Error((payload.error || 'Server-side Pi completion failed.') + (payload.code ? ' [' + payload.code + ']' : ''));
                             const transactionResult = { paymentId, txid, success: true, timestamp: new Date().toISOString(), verifiedByServer: true };
                             appState.activePayment = transactionResult;
                             showNotification('Pi payment verified and completed by the server.', 'success');
@@ -308,6 +320,7 @@ async function createPiPayment({ amount, memo, metadata = {} }) {
 
                     onError: (error) => {
                         console.error('[SARA VIA Enterprise] Critical payment fault:', error);
+                        showNotification('Pi payment error: ' + ((error && error.message) || String(error)), 'error');
                         reject(error instanceof Error ? error : new Error('Pi payment gateway failure.'));
                     }
                 }
