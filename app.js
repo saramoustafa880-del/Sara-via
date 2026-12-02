@@ -200,6 +200,17 @@ async function connectPi() {
     } catch (error) {
         console.error('[SARA VIA Enterprise] Auth exception:', error, { name: error && error.name, message: error && error.message, detail: (function () { try { return JSON.stringify(error, Object.getOwnPropertyNames(Object(error))); } catch (e) { return String(error); } })() });
         appState.piConnected = false;
+        try {
+            let dbg = document.getElementById('svAuthDebug');
+            const anchor = document.getElementById('connectPiButton');
+            if (!dbg && anchor && anchor.parentNode) {
+                dbg = document.createElement('p');
+                dbg.id = 'svAuthDebug';
+                dbg.style.cssText = 'margin:8px 0 0;font:500 12px/1.5 system-ui,sans-serif;color:#d9bd68;word-break:break-word;direction:ltr;text-align:left';
+                anchor.parentNode.insertBefore(dbg, anchor.nextSibling);
+            }
+            if (dbg) dbg.textContent = 'Debug: ' + (error && error.name ? error.name + ': ' : '') + ((error && error.message) || String(error)) + ' | sandbox=' + String(window.__svSandbox) + ' | framed=' + String(window.self !== window.top);
+        } catch (e) { /* debug line only */ }
         showNotification(getErrorMessage(error), 'error');
         return { success: false, error: getErrorMessage(error) };
     } finally {
