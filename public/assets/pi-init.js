@@ -7,8 +7,11 @@
   function isPiSandbox() {
     try {
       if (window.self === window.top) return false;
+      /* Only minepi.com may frame this site (CSP frame-ancestors). If the browser tells us the ancestors, require sandbox.minepi.com;
+         if it does not (no ancestorOrigins or referrer), a framed page here can only be the Pi Sandbox. */
       var o = (window.location.ancestorOrigins && window.location.ancestorOrigins.length) ? Array.prototype.slice.call(window.location.ancestorOrigins) : [];
       if (document.referrer) o.push(document.referrer);
+      if (!o.length) return true;
       return o.some(function (u) { return /^https:\/\/sandbox\.minepi\.com(\/|$)/.test(u); });
     } catch (e) { return false; }
   }
@@ -19,8 +22,9 @@
     }
     try {
       window.__piSdkReady = Promise.resolve(
-        window.Pi.init({ version: '2.0', sandbox: isPiSandbox() })
+        window.Pi.init({ version: '2.0', sandbox: (window.__svSandbox = isPiSandbox()) })
       ).then(() => {
+        console.info('[SARA VIA] Pi SDK initialised, sandbox mode:', window.__svSandbox);
         document.documentElement.classList.add('pi-sdk-ready');
         return true;
       }).catch((error) => {
