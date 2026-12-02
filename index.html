@@ -1179,13 +1179,6 @@
                 type="button"
                 class="pi-payment-button"
                 id="piPaymentButton"
-                onclick="createPiPayment({
-                  amount: 0.1,
-                  memo: 'SARA VIA Testnet Travel Payment',
-                  metadata: {
-                    purpose: 'test_payment'
-                  }
-                })"
               >
 
                 <span>
@@ -1564,42 +1557,8 @@
        SCRIPTS
   ========================================================== -->
 
-  <script>
 
-    /*
-     * Initialize Pi SDK for SARA VIA TESTNET.
-     * Production/Mainnet will use sandbox:false
-     * in the separate production application.
-     */
-
-    (function initializePiSdk() {
-      const initialize = () => {
-        if (!window.Pi || typeof window.Pi.init !== 'function') {
-          window.__piSdkReady = Promise.resolve(false);
-          return;
-        }
-        try {
-          window.__piSdkReady = Promise.resolve(
-            window.Pi.init({ version: '2.0', sandbox: true })
-          ).then(() => {
-            document.documentElement.classList.add('pi-sdk-ready');
-            return true;
-          }).catch((error) => {
-            console.error('[SARA VIA] Pi SDK initialization failed:', error);
-            return false;
-          });
-        } catch (error) {
-          console.error('[SARA VIA] Pi SDK initialization failed:', error);
-          window.__piSdkReady = Promise.resolve(false);
-        }
-      };
-      if (window.Pi) initialize();
-      else window.addEventListener('load', initialize, { once: true });
-    })();
-
-  </script>
-
-  <script src="/assets/i18n.js"></script> <script src="/assets/concierge.js"></script> <script src="/assets/wizard.js"></script> <script src="/assets/support.js"></script> <script src="/assets/partner.js"></script> <script src="/assets/vibe.js"></script> <script src="/assets/group-trip.js"></script> <script src="/assets/reviews.js"></script> <script src="/assets/a11y.js"></script> <script src="/assets/polish.js"></script> <script type="module" src="/app.js"></script>
+  <script src="/assets/pi-init.js"></script> <script src="/assets/i18n.js"></script> <script src="/assets/concierge.js"></script> <script src="/assets/wizard.js"></script> <script src="/assets/support.js"></script> <script src="/assets/partner.js"></script> <script src="/assets/vibe.js"></script> <script src="/assets/group-trip.js"></script> <script src="/assets/reviews.js"></script> <script src="/assets/a11y.js"></script> <script src="/assets/polish.js"></script> <script type="module" src="/app.js"></script>
 
 </body>
 </html>
