@@ -31,10 +31,10 @@
       card.style.setProperty('--hfc-delay', (i * 1.4) + 's');
       const icon = el('span', 'hfc-pin'); icon.innerHTML = PIN;
       const name = el('span', 'hfc-name', (c.name[lang()] || c.name.en));
-      const price = el('span', 'hfc-price', u.from + ' $' + c.price.toLocaleString('en-US'));
+      const price = el('span', 'hfc-price', u.from + ' π ' + c.price.toLocaleString('en-US'));
       card.appendChild(icon); card.appendChild(name); card.appendChild(price);
       orbit.appendChild(card);
-      cards.push({ node: card, name: c.name });
+      cards.push({ node: card, name: c.name, price: c.price });
     });
   }
 
@@ -53,9 +53,9 @@
 
   function relabel() {
     const u = ui();
-    cards.forEach(({ node, name }) => {
+    cards.forEach(({ node, name, price }) => {
       node.querySelector('.hfc-name').textContent = name[lang()] || name.en;
-      node.querySelector('.hfc-price').textContent = node.querySelector('.hfc-price').textContent.replace(/^[^$]+/, u.from + ' ');
+      node.querySelector('.hfc-price').textContent = u.from + ' π ' + price.toLocaleString('en-US');
     });
     if (statsRow) {
       const u2 = ui().stats;
