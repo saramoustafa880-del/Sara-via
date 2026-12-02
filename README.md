@@ -109,4 +109,4 @@ Build command: `npm run build`; publish directory: `dist`; functions directory: 
 
 This branch is Testnet-only. Mainnet must remain disabled until the Pi team/platform permissions, production API configuration, provider contracts, security review, data retention/privacy review, financial reconciliation, and operational monitoring are explicitly verified. A Testnet success is not proof of Mainnet approval.
 
-
+Testnet branch deploy: https://testnet--saravia2.netlify.app
