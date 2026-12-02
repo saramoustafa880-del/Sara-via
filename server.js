@@ -64,6 +64,28 @@ app.use(
   })
 );
 
+/* Netlify/serverless: express.json can leave req.body empty, so read the original event body when that happens. */
+app.use((req, res, next) => {
+  const ev = req.apiGateway && req.apiGateway.event;
+  const parsed = req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body) && Object.keys(req.body).length;
+  if (!parsed && ev && ev.body) {
+    try {
+      const raw = typeof ev.body === 'string'
+        ? (ev.isBase64Encoded ? Buffer.from(ev.body, 'base64').toString('utf8') : ev.body)
+        : (Buffer.isBuffer(ev.body) ? ev.body.toString('utf8') : '');
+      if (raw.length > 100000) {
+        return res.status(413).json({ success: false, error: 'Request too large.', code: 'BODY_TOO_LARGE' });
+      }
+      const ct = String(req.headers['content-type'] || '');
+      if (/json/i.test(ct) || /^\s*[\[{]/.test(raw)) req.body = JSON.parse(raw);
+      else if (/urlencoded/i.test(ct)) req.body = Object.fromEntries(new URLSearchParams(raw));
+    } catch (e) {
+      return res.status(400).json({ success: false, error: 'Invalid request body.', code: 'INVALID_BODY' });
+    }
+  }
+  next();
+});
+
 /*
 |--------------------------------------------------------------------------
 | Request logging
