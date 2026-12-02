@@ -2,6 +2,16 @@
    Mainnet sign-in: sandbox:false. Payments stay switched off (gated below) until the Mainnet payments wallet is approved. */
 (function initializePiSdk() {
   'use strict';
+  /* Inside the Pi Sandbox (sandbox.minepi.com frames the site) the SDK must run in sandbox mode.
+     Everywhere else (Pi Browser, direct visits) stays on Mainnet: sandbox false. */
+  function isPiSandbox() {
+    try {
+      if (window.self === window.top) return false;
+      var o = (window.location.ancestorOrigins && window.location.ancestorOrigins.length) ? Array.prototype.slice.call(window.location.ancestorOrigins) : [];
+      if (document.referrer) o.push(document.referrer);
+      return o.some(function (u) { return /^https:\/\/sandbox\.minepi\.com(\/|$)/.test(u); });
+    } catch (e) { return false; }
+  }
   const initialize = () => {
     if (!window.Pi || typeof window.Pi.init !== 'function') {
       window.__piSdkReady = Promise.resolve(false);
@@ -9,7 +19,7 @@
     }
     try {
       window.__piSdkReady = Promise.resolve(
-        window.Pi.init({ version: '2.0', sandbox: false })
+        window.Pi.init({ version: '2.0', sandbox: isPiSandbox() })
       ).then(() => {
         document.documentElement.classList.add('pi-sdk-ready');
         return true;
