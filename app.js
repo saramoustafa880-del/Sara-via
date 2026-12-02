@@ -176,7 +176,7 @@ async function connectPi() {
     setPiButtonLoading(true);
 
     try {
-        const scopes = ['username', 'payments'];
+        const scopes = ['username'];
         const authResult = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
 
         if (!authResult || !authResult.accessToken) {
@@ -198,7 +198,7 @@ async function connectPi() {
         return { success: true, user: appState.verifiedUser };
 
     } catch (error) {
-        console.error('[SARA VIA Enterprise] Auth exception:', error);
+        console.error('[SARA VIA Enterprise] Auth exception:', error, { name: error && error.name, message: error && error.message, detail: (function () { try { return JSON.stringify(error, Object.getOwnPropertyNames(Object(error))); } catch (e) { return String(error); } })() });
         appState.piConnected = false;
         showNotification(getErrorMessage(error), 'error');
         return { success: false, error: getErrorMessage(error) };
@@ -233,6 +233,17 @@ async function createPiPayment({ amount, memo, metadata = {} }) {
         const authResponse = await connectPi();
         if (!authResponse.success) {
             throw new Error('Authentication required prior to transaction execution.');
+        }
+    }
+
+    if (!appState.paymentsScope) {
+        try {
+            const scoped = await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+            if (scoped && scoped.accessToken) appState.accessToken = scoped.accessToken;
+            appState.paymentsScope = true;
+        } catch (scopeError) {
+            console.error('[SARA VIA Enterprise] Payments permission request failed:', scopeError, scopeError && scopeError.message);
+            throw scopeError;
         }
     }
 
