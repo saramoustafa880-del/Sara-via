@@ -1,5 +1,6 @@
 window.SARAVIA_LANG = window.SARAVIA_LANG || {};
 window.SARAVIA_LANG.id = {
+  'DEMO': 'DEMO',
   'SARA VIA · GLOBAL TRAVEL · WEB3': 'SARA VIA · PERJALANAN GLOBAL · WEB3',
   'Discover the world. Travel differently.': 'Jelajahi dunia. Bepergian dengan cara berbeda.',
   'TRAVEL · WEB3': 'PERJALANAN · WEB3',
@@ -129,7 +130,7 @@ window.SARAVIA_LANG.id = {
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA. Hak cipta dilindungi.',
   'Privacy Policy': 'Kebijakan Privasi',
   'Terms of Service': 'Ketentuan Layanan',
-  'PI TESTNET · WEB3 TRAVEL': 'PI TESTNET · PERJALANAN WEB3',
+  'Pi DEMO · WEB3 TRAVEL': 'PI DEMO · PERJALANAN WEB3',
   'SARA VIA Home': 'Beranda SARA VIA',
   'Main navigation': 'Navigasi utama',
   'Open menu': 'Buka menu',
