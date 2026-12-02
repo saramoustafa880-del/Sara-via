@@ -52,7 +52,7 @@
     { id: 'pi', kw: ['pi ', ' pi', 'π', 'payment', 'pay', 'باي', 'دفع', 'مدفوعات', 'paiement', 'pagamento', 'zahlung', 'pago', 'ödeme', 'платеж', 'pembayaran', '支付', '支払い', '결제', ' pi؟'],
       a: { en: 'SARA VIA uses Pi sign-in. Payments are not live yet: this is a demo preview. Your Pi password or seed is never asked anywhere in this app.',
            ar: 'SARA VIA يستخدم تسجيل الدخول بـ Pi. المدفوعات غير مفعّلة بعد: هذه نسخة تجريبية. لن يُطلب منك رمز Pi أو العبارة السرية في أي مكان داخل التطبيق.' } },
-    { id: 'testnet', kw: ['testnet', 'mainnet', 'sandbox', 'اختبار', 'شبكة'],
+    { id: 'demo', kw: ['demo', 'testnet', 'mainnet', 'sandbox', 'اختبار', 'شبكة'],
       a: { en: 'This is a demo preview. Pi sign-in works, but payments are switched off for now and no real travel services are sold yet.',
            ar: 'هذه نسخة تجريبية. تسجيل الدخول بـ Pi يعمل، لكن المدفوعات متوقفة حالياً ولا تُباع خدمات سفر حقيقية بعد.' } },
     { id: 'partner', kw: ['partner', 'partnership', 'provider', 'business', 'شريك', 'شراكة', 'مورّد', 'مزود', 'عمل', 'تجاري', 'ortak', 'socio', 'partenaire', 'partner', 'партнер', 'mitra', '合作', 'パートナー', '파트너'],
