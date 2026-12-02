@@ -3081,3 +3081,25 @@ html[dir="rtl"] .hero-content,
 html[dir="rtl"] .container {
   padding-inline: 20px;
 }
+
+/* Arabic / RTL hero layout */
+html[dir="rtl"] .hero-content {
+  margin-left: 0;
+  margin-right: max(24px, calc((100vw - var(--container)) / 2));
+}
+
+html[dir="rtl"] .hero-destination-orbit {
+  right: auto;
+  left: max(-70px, calc((100vw - var(--container)) / 2 - 80px));
+}
+
+html[dir="rtl"] .hero-title,
+html[dir="rtl"] .hero-description {
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .hero-content {
+    margin-right: 16px;
+  }
+}
