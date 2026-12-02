@@ -25,6 +25,12 @@
     pl: { title: 'Konsjerż SARA VIA', sub: 'Twój osobisty asystent podróży', ph: 'Zapytaj o podróże, płatności Pi, partnerstwa...', send: 'Wyślij', open: 'Czat z konsjerżem', close: 'Zamknij czat' }
   };
 
+
+  const PLAN = {
+    en: { plan: 'Build my plan', none: 'Fill the booking form (route, dates, travelers) and tap this again - I will summarize your bookable plan here.', route: 'Route', when: 'Dates', who: 'Travelers', book: 'Review and book' },
+    ar: { plan: 'ابنِ خطتي', none: 'املأ نموذج الحجز (المسار، التواريخ، المسافرون) ثم اضغط هنا مجدداً - سألخص خطتك القابلة للحجز هنا.', route: 'المسار', when: 'التواريخ', who: 'المسافرون', book: 'راجع واحجز' }
+  };
+
   const KB = [
     { id: 'greet', kw: ['hello', 'hi', 'hey', 'salam', 'merhaba', 'hola', 'bonjour', 'hallo', 'ciao', 'привет', 'مرحبا', 'اهلا', 'أهلا', 'السلام', 'selam', 'namaste', 'こんにちは', '你好', '안녕'],
       a: { en: "Welcome to SARA VIA. I can help with flights, hotels, cruises, experiences, transfers, Pi payments and partner applications. What are you dreaming of?",
@@ -137,6 +143,29 @@
     bubble(g.a[l] || g.a.en, 'bot');
   }
 
+
+  function planSummary() {
+    const p = PLAN[lang()] || PLAN.en;
+    const val = (id) => { const e = document.querySelector(id); return e && e.value ? e.value.trim() : ''; };
+    const from = val('#departure'), to = val('#destination'), date = val('#travelDate'), guests = val('#guests');
+    if (!from && !to && !date) { bubble(p.none, 'bot'); return; }
+    const lines = ['✈ ' + p.route + ': ' + (from || '?') + ' → ' + (to || '?'), '📅 ' + p.when + ': ' + (date || '?'), '👥 ' + p.who + ': ' + (guests || '1')];
+    bubble(lines.join(String.fromCharCode(10)), 'bot');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'svc-goto';
+    b.textContent = p.book + ' →';
+    b.addEventListener('click', () => {
+      const el = document.querySelector('#travelSearchForm');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+    const wrap = document.createElement('div');
+    wrap.className = 'svc-msg svc-bot svc-goto-wrap';
+    wrap.appendChild(b);
+    log.appendChild(wrap);
+    log.scrollTop = log.scrollHeight;
+  }
+
   function renderChrome() {
     const u = ui();
     panel.querySelector('.svc-title').textContent = u.title;
@@ -152,6 +181,8 @@
       b.addEventListener('click', () => { bubble(b.textContent, 'user'); answer(c); });
       chips.appendChild(b);
     });
+    const planBtn = panel.querySelector('.svc-plan');
+    if (planBtn) planBtn.textContent = (PLAN[lang()] || PLAN.en).plan;
   }
 
   function build() {
@@ -165,6 +196,7 @@
         '<button type="button" class="svc-close" aria-label="close">×</button></div>' +
         '<div class="svc-log"></div>' +
         '<div class="svc-chips"></div>' +
+        '<button type="button" class="svc-plan"></button>' +
         '<form class="svc-form"><input type="text" class="svc-input" autocomplete="off"><button type="submit" class="svc-send"></button></form>' +
       '</div>';
     document.body.appendChild(root);
@@ -181,6 +213,7 @@
       panel.hidden = !show;
       fab.setAttribute('aria-expanded', String(show));
       if (show && !opened) { opened = true; renderChrome(); greet(); }
+      if (show) { const pb = panel.querySelector('.svc-plan'); if (pb && !pb.dataset.wired) { pb.dataset.wired = '1'; pb.addEventListener('click', planSummary); } }
       if (show) input.focus();
     });
     root.querySelector('.svc-close').addEventListener('click', () => { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); });
