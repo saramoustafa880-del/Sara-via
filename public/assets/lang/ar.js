@@ -1,5 +1,6 @@
 window.SARAVIA_LANG = window.SARAVIA_LANG || {};
 window.SARAVIA_LANG.ar = {
+  'DEMO': 'تجريبي',
   'SARA VIA · GLOBAL TRAVEL · WEB3': 'SARA VIA · سفر عالمي · WEB3',
   'Discover the world. Travel differently.': 'اكتشف العالم. سافر بطريقة مختلفة.',
   'TRAVEL · WEB3': 'سفر · WEB3',
@@ -61,7 +62,7 @@ window.SARAVIA_LANG.ar = {
   'Explore': 'استكشف', 'Destinations': 'الوجهات', 'About': 'من نحن', 'Contact': 'اتصل بنا',
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA. جميع الحقوق محفوظة.',
   'Privacy Policy': 'سياسة الخصوصية', 'Terms of Service': 'شروط الخدمة',
-  'PI TESTNET · WEB3 TRAVEL': 'PI TESTNET · سفر WEB3',
+  'Pi DEMO · WEB3 TRAVEL': 'PI تجريبي · سفر WEB3',
   'SARA VIA Home': 'الصفحة الرئيسية لـ SARA VIA', 'Main navigation': 'التنقل الرئيسي', 'Open menu': 'فتح القائمة', 'Travel type': 'نوع السفر', 'City or airport': 'مدينة أو مطار', 'Swap locations': 'تبديل المواقع', 'Where to?': 'إلى أين؟',
   'Registered business name': 'اسم الشركة المسجل', 'partnerships@example.com': 'partnerships@example.com', 'Tell us about your service, locations and booking capabilities.': 'أخبرنا عن خدمتك ومواقعك وإمكانيات الحجز لديك.'
 };
