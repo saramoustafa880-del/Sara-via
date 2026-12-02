@@ -67,6 +67,9 @@
     { id: 'group', kw: ['group', 'friends', 'family trip', 'split', 'مجموعة', 'أصدقاء', 'عائلة', 'تقسيم', 'gruppe', 'grupo', 'groupe', 'gruppo', 'группа', 'grup', '团体', 'グループ', '그룹'],
       a: { en: 'Planning with others? The Group Trip Board below lets everyone vote on ideas and splits the cost - each person can pay their share in Pi.',
            ar: 'تخطط مع آخرين؟ لوحة رحلة المجموعة بالأسفل تتيح للجميع التصويت على الأفكار وتقسيم التكلفة - وكل شخص يدفع حصته بـ Pi.' }, act: '#groupTripBoard' },
+    { id: 'trip', kw: ['trip', 'vacation', 'holiday', 'holidays', 'getaway', 'beach', 'island', 'honeymoon', 'سفر', 'عطلة', 'اجازة', 'إجازة', 'شاطئ', 'جزيرة', 'شهر عسل', 'viaje', 'vacaciones', 'playa', 'urlaub', 'strand', 'vacances', 'plage', 'viaggio', 'spiaggia', 'поездка', 'отпуск', 'пляж', 'tatil', 'plaj', 'liburan', 'pantai', '旅行', '休暇', 'ビーチ', '여행', '휴가', '해변', 'wakacje', 'vakantie', 'strand'],
+      a: { en: 'Lovely - let us shape it. Tell me where you would like to go and when, and I will fill the booking form for you.',
+           ar: 'رائع - لنصممها معاً. أخبرني إلى أين تريد السفر ومتى، وسأملأ نموذج الحجز لك.' }, follow: 'book' },
     { id: 'vibe', kw: ['vibe', 'mood', 'where should', 'suggest', 'recommend', 'idea', 'inspire', 'مزاج', 'اقترح', 'أين أسافر', 'وجهة', 'empfehl', 'sugiere', 'suggér', 'consigli', 'посоветуй', '建议', 'おすすめ', '추천'],
       a: { en: 'Try the vibe matcher below - pick a mood (relaxation, adventure, romance...) and it suggests destinations. Or tell me your mood here and I will match you.',
            ar: 'جرّب مطابق المزاج بالأسفل - اختر مزاجاً (استرخاء، مغامرة، رومانسية...) وسيقترح وجهات. أو أخبرني بمزاجك هنا وسأطابق لك.' }, act: '#vibeMatcher' },
@@ -164,13 +167,23 @@
     }
     m = text.match(/(\d{4})-(\d{2})-(\d{2})/);
     if (m) ctx.date = m[0];
+    if (!ctx.date) {
+      const full = Object.keys(MONTHS).filter((k) => k.length > 3);
+      m = norm(text).match(new RegExp('\\b(' + full.join('|') + ')\\b'));
+      if (m) {
+        const mo = MONTHS[m[1]];
+        const now = new Date();
+        const yr = now.getFullYear() + (mo < now.getMonth() + 1 ? 1 : 0);
+        ctx.date = yr + '-' + String(mo).padStart(2, '0') + '-01';
+      }
+    }
     m = norm(text).match(/(\d+)\s*(nights?|ليال|ليالٍ|ليالي)/);
     if (m) ctx.nights = m[1];
     m = norm(text).match(/(\d+)\s*(people|persons|travelers|travellers|guests|adults|مسافرين|مسافر|أشخاص|اشخاص|أفراد|افراد)/);
     if (m) ctx.travelers = m[1];
     m = norm(text).match(/family of (\d+)/);
     if (m) ctx.travelers = m[1];
-    m = norm(text).match(/(budget|under|max|ميزانية|ميزانيه|بحد أقصى|بحد اقصى)\s*[$π£€]?\s*(\d[\d,]*)/);
+    m = norm(text).match(/(budget|under|max|around|about|حوالي|ميزانية|ميزانيه|بحد أقصى|بحد اقصى)\D{0,12}?(\d[\d,]*)/);
     if (m) ctx.budget = m[2].replace(/,/g, '');
     m = norm(text).match(/from ([a-zأ-ي ]{3,20}) to /);
     if (m) ctx.from = m[1].trim();
@@ -274,8 +287,18 @@
     const m = match(text);
     typing(() => {
       if (!m) {
-        if (ctx.destination && !ctx.date) stream(u('noted') + ' ' + ctx.destination + '. ' + u('askWhen'));
-        else stream(t9(FALLBACK));
+        const parts = [];
+        if (ctx.destination) parts.push(ctx.destination);
+        if (ctx.date) parts.push(ctx.date);
+        if (ctx.nights) parts.push(ctx.nights + ' nights');
+        if (ctx.travelers) parts.push(ctx.travelers + ' travelers');
+        if (ctx.budget) parts.push('budget ' + ctx.budget);
+        if (!parts.length) { stream(t9(FALLBACK)); return; }
+        let tail = '';
+        if (!ctx.destination) tail = ' ' + u('askDest');
+        else if (!ctx.date) tail = ' ' + u('askWhen');
+        stream((u('noted') + ' ' + parts.join(' · ') + '.' + tail).trim());
+        if (ctx.destination && ctx.date) setTimeout(() => actionBtn(u('plan') + ' →', planSummary), 500);
         return;
       }
       stream(t9(m.a));
