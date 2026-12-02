@@ -79,7 +79,7 @@
     errBox.textContent = '';
     if (n === steps.length - 1) renderSummary();
     const first = steps[n].querySelector('input, select');
-    if (first && n < steps.length - 1) first.focus();
+    if (first && n < steps.length - 1) { try { first.focus({ preventScroll: true }); } catch (_) { first.focus(); } }
   }
 
   function valid(n) {
