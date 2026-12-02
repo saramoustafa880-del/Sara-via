@@ -114,16 +114,63 @@
     hero.appendChild(layer);
   }
 
+
+  /* Honest testnet banner in the footer, in all 20 languages. Self-styled to stay one file. */
+  const BANNER = {
+    en: 'Demo preview on Pi Testnet · Bookings and payments are simulated · No real travel services are sold yet',
+    ar: 'نسخة تجريبية على شبكة اختبار Pi · الحجوزات والمدفوعات محاكاة · لا تُباع خدمات سفر حقيقية بعد',
+    tr: 'Pi Testnet üzerinde demo önizleme · Rezervasyonlar ve ödemeler simülasyondur · Henüz gerçek seyahat hizmeti satılmıyor',
+    es: 'Vista previa demo en Pi Testnet · Reservas y pagos son simulados · Aún no se venden servicios de viaje reales',
+    de: 'Demo-Vorschau im Pi-Testnet · Buchungen und Zahlungen sind simuliert · Es werden noch keine echten Reiseleistungen verkauft',
+    hi: 'Pi टेस्टनेट पर डेमो पूर्वावलोकन · बुकिंग और भुगतान सिम्युलेटेड हैं · अभी कोई वास्तविक यात्रा सेवा नहीं बेची जाती',
+    zh: 'Pi 测试网演示预览 · 预订和支付均为模拟 · 暂未出售真实旅行服务',
+    ja: 'Piテストネットのデモプレビュー · 予約と支払いはシミュレーションです · 実際の旅行サービスはまだ販売していません',
+    fr: 'Aperçu démo sur le Pi Testnet · Réservations et paiements simulés · Aucun service de voyage réel n’est encore vendu',
+    pt: 'Prévia demo na Pi Testnet · Reservas e pagamentos são simulados · Nenhum serviço de viagem real é vendido ainda',
+    ru: 'Демо-версия в тестовой сети Pi · Бронирования и платежи симулированы · Реальные туристические услуги пока не продаются',
+    it: 'Anteprima demo su Pi Testnet · Prenotazioni e pagamenti sono simulati · Nessun servizio di viaggio reale è ancora in vendita',
+    id: 'Pratinjau demo di Pi Testnet · Pemesanan dan pembayaran bersifat simulasi · Belum ada layanan perjalanan nyata yang dijual',
+    ur: 'Pi ٹیسٹ نیٹ پر ڈیمو پیش منظر · بکنگ اور ادائیگیاں فرضی ہیں · ابھی کوئی حقیقی سفری خدمات فروخت نہیں ہوتیں',
+    bn: 'Pi টেস্টনেটে ডেমো প্রিভিউ · বুকিং ও পেমেন্ট সিমুলেটেড · এখনও কোনো প্রকৃত ভ্রমণ সেবা বিক্রি হয় না',
+    fa: 'پیش‌نمایش دمو روی شبکه آزمایشی Pi · رزروها و پرداخت‌ها شبیه‌سازی هستند · هنوز خدمات سفر واقعی فروخته نمی‌شود',
+    ko: 'Pi 테스트넷 데모 미리보기 · 예약과 결제는 시뮬레이션입니다 · 실제 여행 서비스는 아직 판매되지 않습니다',
+    vi: 'Bản xem trước demo trên Pi Testnet · Đặt chỗ và thanh toán chỉ là mô phỏng · Chưa bán dịch vụ du lịch thật',
+    nl: 'Demo-preview op het Pi-testnet · Boekingen en betalingen zijn gesimuleerd · Er worden nog geen echte reisdiensten verkocht',
+    pl: 'Wersja demo w sieci testowej Pi · Rezerwacje i płatności są symulowane · Prawdziwe usługi podróżnicze nie są jeszcze sprzedawane'
+  };
+
+  function buildBanner() {
+    if (document.getElementById('svTestnetBanner')) return;
+    const style = document.createElement('style');
+    style.textContent =
+      '#svTestnetBanner{display:flex;justify-content:center;align-items:center;gap:8px;padding:10px 16px;text-align:center;' +
+      'color:#9aa4b2;font-size:12px;letter-spacing:.02em;border-top:1px solid rgba(217,189,104,.16);background:rgba(3,10,20,.5)}' +
+      '#svTestnetBanner::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-300);flex:none}';
+    document.head.appendChild(style);
+    const bar = document.createElement('div');
+    bar.id = 'svTestnetBanner';
+    bar.setAttribute('role', 'note');
+    bar.textContent = BANNER[lang()] || BANNER.en;
+    const footer = document.querySelector('footer');
+    if (footer) footer.prepend(bar); else document.body.appendChild(bar);
+  }
+
+  function relabelBanner() {
+    const bar = document.getElementById('svTestnetBanner');
+    if (bar) bar.textContent = BANNER[lang()] || BANNER.en;
+  }
+
   function init() {
     hero = document.querySelector('.hero-section');
     orbit = document.querySelector('.hero-destination-orbit');
     buildCards();
     buildStats();
     buildFlight();
+    buildBanner();
     parallax();
     scrollReveal();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  new MutationObserver(() => relabel()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(() => { relabel(); relabelBanner(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
