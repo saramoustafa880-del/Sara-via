@@ -88,13 +88,23 @@ function configState() {
 
 router.get('/status', (req, res) => {
   const c = configState();
+  let seedMatchesWallet = null;
+  try {
+    const S = loadStellar();
+    if (S && PI_WALLET_SEED && S.StrKey.isValidEd25519SecretSeed(PI_WALLET_SEED)) {
+      seedMatchesWallet = S.Keypair.fromSecret(PI_WALLET_SEED).publicKey() === PI_WALLET_ADDRESS;
+    } else if (PI_WALLET_SEED) {
+      seedMatchesWallet = false;
+    }
+  } catch (error) { seedMatchesWallet = false; }
   res.status(200).json({
     success: true,
     service: 'SARA VIA Pi A2U test payment',
     environment: APP_ENV,
     network: TESTNET_PASSPHRASE,
     amount: TEST_AMOUNT,
-    ready: c.apiKey && c.wallet && c.seed && c.testnet && Boolean(loadStellar()),
+    ready: c.apiKey && c.wallet && c.seed && c.testnet && Boolean(loadStellar()) && seedMatchesWallet === true,
+    seedMatchesWallet,
     sdkInstalled: Boolean(loadStellar()),
     apiConfigured: c.apiKey,
     walletConfigured: c.wallet,
