@@ -460,3 +460,25 @@ function notificationIcon(type) {
 window.SaraVia = appState;
 window.connectPi = connectPi;
 window.createPiPayment = createPiPayment;
+
+/* Testnet only: the server sends 0.1 Test-Pi from the app wallet to the signed-in user (A2U test). */
+async function receiveTestPi() {
+    if (typeof window.Pi === 'undefined') throw new Error('Pi SDK is unavailable in current runtime.');
+    if (!appState.piConnected) {
+        const authResponse = await connectPi();
+        if (!authResponse.success) throw new Error('Authentication required before the test payment.');
+    }
+    const scoped = await window.Pi.authenticate(['username', 'payments', 'wallet_address'], onIncompletePaymentFound);
+    if (scoped && scoped.accessToken) appState.accessToken = scoped.accessToken;
+    appState.paymentsScope = true;
+    const response = await fetch('/api/payments/a2u/test', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appState.accessToken}` },
+        body: '{}'
+    });
+    const payload = await response.json();
+    if (!response.ok || !payload.success) throw new Error((payload.error || 'Test payment failed.') + (payload.code ? ' [' + payload.code + ']' : ''));
+    showNotification('Sent ' + payload.amount + ' Test-Pi to your wallet.', 'success');
+    return payload;
+}
+window.receiveTestPi = receiveTestPi;
