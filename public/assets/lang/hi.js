@@ -1,5 +1,6 @@
 window.SARAVIA_LANG = window.SARAVIA_LANG || {};
 window.SARAVIA_LANG.hi = {
+  'DEMO': 'डेमो',
   'SARA VIA · GLOBAL TRAVEL · WEB3': 'SARA VIA · वैश्विक यात्रा · WEB3',
   'Discover the world. Travel differently.': 'दुनिया को जानिए। अलग तरह से यात्रा कीजिए।',
   'TRAVEL · WEB3': 'यात्रा · WEB3',
@@ -61,7 +62,7 @@ window.SARAVIA_LANG.hi = {
   'Explore': 'खोजें', 'Destinations': 'गंतव्य', 'About': 'हमारे बारे में', 'Contact': 'संपर्क',
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA. सर्वाधिकार सुरक्षित।',
   'Privacy Policy': 'गोपनीयता नीति', 'Terms of Service': 'सेवा की शर्तें',
-  'PI TESTNET · WEB3 TRAVEL': 'PI TESTNET · WEB3 यात्रा',
+  'Pi DEMO · WEB3 TRAVEL': 'PI डेमो · WEB3 यात्रा',
   'SARA VIA Home': 'SARA VIA होम', 'Main navigation': 'मुख्य नेविगेशन', 'Open menu': 'मेनू खोलें', 'Travel type': 'यात्रा का प्रकार', 'City or airport': 'शहर या हवाई अड्डा', 'Swap locations': 'स्थान बदलें', 'Where to?': 'कहाँ जाना है?',
   'Registered business name': 'पंजीकृत व्यवसाय का नाम', 'Tell us about your service, locations and booking capabilities.': 'अपनी सेवा, स्थानों और बुकिंग क्षमता के बारे में बताएँ।'
 };

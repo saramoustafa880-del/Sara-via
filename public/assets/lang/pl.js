@@ -1,5 +1,6 @@
 window.SARAVIA_LANG = window.SARAVIA_LANG || {};
 window.SARAVIA_LANG.pl = {
+  'DEMO': 'DEMO',
   'SARA VIA · GLOBAL TRAVEL · WEB3': 'SARA VIA · PODRÓŻE GLOBALNE · WEB3',
   'Discover the world. Travel differently.': 'Odkryj świat. Podróżuj inaczej.',
   'TRAVEL · WEB3': 'PODRÓŻE · WEB3',
@@ -129,7 +130,7 @@ window.SARAVIA_LANG.pl = {
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA. Wszelkie prawa zastrzeżone.',
   'Privacy Policy': 'Polityka prywatności',
   'Terms of Service': 'Warunki korzystania z usługi',
-  'PI TESTNET · WEB3 TRAVEL': 'PI TESTNET · PODRÓŻE WEB3',
+  'Pi DEMO · WEB3 TRAVEL': 'PI DEMO · PODRÓŻE WEB3',
   'SARA VIA Home': 'Strona główna SARA VIA',
   'Main navigation': 'Nawigacja główna',
   'Open menu': 'Otwórz menu',

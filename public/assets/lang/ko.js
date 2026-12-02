@@ -1,5 +1,6 @@
 window.SARAVIA_LANG = window.SARAVIA_LANG || {};
 window.SARAVIA_LANG.ko = {
+  'DEMO': '데모',
   'SARA VIA · GLOBAL TRAVEL · WEB3': 'SARA VIA · 글로벌 여행 · WEB3',
   'Discover the world. Travel differently.': '세상을 발견하세요. 색다르게 여행하세요.',
   'TRAVEL · WEB3': '여행 · WEB3',
@@ -129,7 +130,7 @@ window.SARAVIA_LANG.ko = {
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA. 모든 권리 보유.',
   'Privacy Policy': '개인정보 처리방침',
   'Terms of Service': '서비스 이용약관',
-  'PI TESTNET · WEB3 TRAVEL': 'PI TESTNET · WEB3 여행',
+  'Pi DEMO · WEB3 TRAVEL': 'PI 데모 · WEB3 여행',
   'SARA VIA Home': 'SARA VIA 홈',
   'Main navigation': '주요 탐색',
   'Open menu': '메뉴 열기',

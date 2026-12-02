@@ -1,5 +1,6 @@
 window.SARAVIA_LANG = window.SARAVIA_LANG || {};
 window.SARAVIA_LANG.ur = {
+  'DEMO': 'ڈیمو',
   'SARA VIA · GLOBAL TRAVEL · WEB3': 'SARA VIA · عالمی سفر · WEB3',
   'Discover the world. Travel differently.': 'دنیا دریافت کریں۔ مختلف انداز میں سفر کریں۔',
   'TRAVEL · WEB3': 'سفر · WEB3',
@@ -129,7 +130,7 @@ window.SARAVIA_LANG.ur = {
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA. جملہ حقوق محفوظ ہیں۔',
   'Privacy Policy': 'پرائیویسی پالیسی',
   'Terms of Service': 'سروس کی شرائط',
-  'PI TESTNET · WEB3 TRAVEL': 'PI TESTNET · WEB3 سفر',
+  'Pi DEMO · WEB3 TRAVEL': 'PI ڈیمو · WEB3 سفر',
   'SARA VIA Home': 'SARA VIA ہوم',
   'Main navigation': 'مرکزی نیویگیشن',
   'Open menu': 'مینو کھولیں',

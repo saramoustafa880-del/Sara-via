@@ -1,5 +1,6 @@
 window.SARAVIA_LANG = window.SARAVIA_LANG || {};
 window.SARAVIA_LANG.vi = {
+  'DEMO': 'DEMO',
   'SARA VIA · GLOBAL TRAVEL · WEB3': 'SARA VIA · DU LỊCH TOÀN CẦU · WEB3',
   'Discover the world. Travel differently.': 'Khám phá thế giới. Du lịch theo cách khác.',
   'TRAVEL · WEB3': 'DU LỊCH · WEB3',
@@ -129,7 +130,7 @@ window.SARAVIA_LANG.vi = {
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA. Bảo lưu mọi quyền.',
   'Privacy Policy': 'Chính sách bảo mật',
   'Terms of Service': 'Điều khoản dịch vụ',
-  'PI TESTNET · WEB3 TRAVEL': 'PI TESTNET · DU LỊCH WEB3',
+  'Pi DEMO · WEB3 TRAVEL': 'PI DEMO · DU LỊCH WEB3',
   'SARA VIA Home': 'Trang chủ SARA VIA',
   'Main navigation': 'Điều hướng chính',
   'Open menu': 'Mở menu',
