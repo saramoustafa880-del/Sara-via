@@ -1,5 +1,5 @@
 /* SARA VIA - Pi SDK init and payment button wiring (externalized for CSP).
-   Testnet: sandbox:true. Production/Mainnet uses sandbox:false in the production app. */
+   Mainnet sign-in: sandbox:false. Payments stay switched off (gated below) until the Mainnet payments wallet is approved. */
 (function initializePiSdk() {
   'use strict';
   const initialize = () => {
@@ -9,7 +9,7 @@
     }
     try {
       window.__piSdkReady = Promise.resolve(
-        window.Pi.init({ version: '2.0', sandbox: true })
+        window.Pi.init({ version: '2.0', sandbox: false })
       ).then(() => {
         document.documentElement.classList.add('pi-sdk-ready');
         return true;
@@ -25,6 +25,33 @@
   if (window.Pi) initialize();
   else window.addEventListener('load', initialize, { once: true });
 
+
+  /* Payments gate: createPiPayment is replaced by a notice. Set PAYMENTS_LIVE to true only after the Mainnet payments wallet is approved. */
+  var PAYMENTS_LIVE = false;
+  var NOTICE = {en: "Payments are not live yet.", ar: "المدفوعات غير مفعّلة بعد.", tr: "Ödemeler henüz aktif değil.", es: "Los pagos aún no están activos.", de: "Zahlungen sind noch nicht aktiv.", hi: "भुगतान अभी सक्रिय नहीं हैं.", zh: "支付尚未开通.", ja: "支払いはまだ利用できません.", fr: "Les paiements ne sont pas encore actifs.", pt: "Pagamentos ainda não estão ativos.", ru: "Платежи пока не активны.", it: "I pagamenti non sono ancora attivi.", id: "Pembayaran belum aktif.", ur: "ادائیگیاں ابھی فعال نہیں.", bn: "পেমেন্ট এখনও চালু হয়নি.", fa: "پرداخت‌ها هنوز فعال نیستند.", ko: "결제는 아직 활성화되지 않았습니다.", vi: "Thanh toán chưa hoạt động.", nl: "Betalingen zijn nog niet actief.", pl: "Płatności nie są jeszcze aktywne."};
+  function notify() {
+    var l = (document.documentElement.lang || 'en').split('-')[0];
+    var msg = NOTICE[l] || NOTICE.en;
+    var old = document.getElementById('svPayNotice');
+    if (old) old.remove();
+    var n = document.createElement('div');
+    n.id = 'svPayNotice';
+    n.setAttribute('role', 'status');
+    n.textContent = msg;
+    n.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:80;max-width:min(92vw,420px);padding:12px 18px;border-radius:14px;background:rgba(5,16,29,.97);color:#edf2f7;border:1px solid rgba(217,189,104,.4);font:500 14px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)';
+    document.body.appendChild(n);
+    setTimeout(function () { if (n.parentNode) n.remove(); }, 4500);
+  }
+  var realCreate = null;
+  Object.defineProperty(window, 'createPiPayment', {
+    configurable: true,
+    get: function () {
+      if (PAYMENTS_LIVE && realCreate) return realCreate;
+      return function () { notify(); return Promise.resolve({ success: false, disabled: true }); };
+    },
+    set: function (fn) { realCreate = fn; }
+  });
+
   const bind = () => {
     const btn = document.getElementById('piPaymentButton');
     if (!btn || btn.dataset.wired) return;
@@ -33,7 +60,7 @@
       if (typeof window.createPiPayment === 'function') {
         window.createPiPayment({
           amount: 0.1,
-          memo: 'SARA VIA Testnet Travel Payment',
+          memo: 'SARA VIA Travel Payment',
           metadata: { purpose: 'test_payment' }
         });
       }
