@@ -76,6 +76,20 @@
       note.textContent = 'Pi Testnet test: this pays 1 Test-Pi for a demo travel booking. No real money moves.';
       note.style.cssText = 'margin:12px 0 0;font:500 13px/1.5 system-ui,sans-serif;color:#d9bd68';
       btn.insertAdjacentElement('afterend', note);
+      const rbtn = document.createElement('button');
+      rbtn.id = 'svReceiveBtn';
+      rbtn.type = 'button';
+      rbtn.textContent = 'Receive 0.1 Test-Pi (Testnet test)';
+      rbtn.style.cssText = 'display:block;margin:10px 0 0;padding:10px 16px;border-radius:12px;border:1px solid rgba(217,189,104,.5);background:transparent;color:#d9bd68;font:600 14px system-ui,sans-serif;cursor:pointer';
+      note.insertAdjacentElement('afterend', rbtn);
+      rbtn.addEventListener('click', () => {
+        if (typeof window.receiveTestPi !== 'function') return;
+        rbtn.disabled = true;
+        let d = document.getElementById('svPayDebug');
+        if (!d) { d = document.createElement('p'); d.id = 'svPayDebug'; d.style.cssText = 'margin:8px 0 0;font:500 12px/1.5 system-ui,sans-serif;color:#d9bd68;word-break:break-word;direction:ltr;text-align:left'; rbtn.insertAdjacentElement('afterend', d); }
+        d.textContent = 'Sending...';
+        window.receiveTestPi().then(function (r) { d.textContent = 'Test-Pi sent. Payment ID: ' + r.paymentId + ' TX: ' + r.txid; }).catch(function (e) { d.textContent = 'Test payment debug: ' + ((e && e.message) || String(e)); }).then(function () { rbtn.disabled = false; });
+      });
     }
     btn.addEventListener('click', () => {
       if (typeof window.createPiPayment === 'function') {
