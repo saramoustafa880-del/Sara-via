@@ -37,7 +37,7 @@
 
 
   /* Payments gate: createPiPayment is replaced by a notice. Set PAYMENTS_LIVE to true only after the Mainnet payments wallet is approved. */
-  var PAYMENTS_LIVE = false;
+  var PAYMENTS_LIVE = isPiSandbox(); /* true only inside sandbox.minepi.com (Pi Testnet, test Pi only) */
   var NOTICE = {en: "Payments are not live yet.", ar: "المدفوعات غير مفعّلة بعد.", tr: "Ödemeler henüz aktif değil.", es: "Los pagos aún no están activos.", de: "Zahlungen sind noch nicht aktiv.", hi: "भुगतान अभी सक्रिय नहीं हैं.", zh: "支付尚未开通.", ja: "支払いはまだ利用できません.", fr: "Les paiements ne sont pas encore actifs.", pt: "Pagamentos ainda não estão ativos.", ru: "Платежи пока не активны.", it: "I pagamenti non sono ancora attivi.", id: "Pembayaran belum aktif.", ur: "ادائیگیاں ابھی فعال نہیں.", bn: "পেমেন্ট এখনও চালু হয়নি.", fa: "پرداخت‌ها هنوز فعال نیستند.", ko: "결제는 아직 활성화되지 않았습니다.", vi: "Thanh toán chưa hoạt động.", nl: "Betalingen zijn nog niet actief.", pl: "Płatności nie są jeszcze aktywne."};
   function notify() {
     var l = (document.documentElement.lang || 'en').split('-')[0];
@@ -66,13 +66,20 @@
     const btn = document.getElementById('piPaymentButton');
     if (!btn || btn.dataset.wired) return;
     btn.dataset.wired = '1';
+    if (PAYMENTS_LIVE && !document.getElementById('svSandboxNote')) {
+      const note = document.createElement('p');
+      note.id = 'svSandboxNote';
+      note.textContent = 'Pi Sandbox test: this pays 1 Test-Pi for a demo travel booking. No real money moves.';
+      note.style.cssText = 'margin:12px 0 0;font:500 13px/1.5 system-ui,sans-serif;color:#d9bd68';
+      btn.insertAdjacentElement('afterend', note);
+    }
     btn.addEventListener('click', () => {
       if (typeof window.createPiPayment === 'function') {
-        window.createPiPayment({
-          amount: 0.1,
-          memo: 'SARA VIA Travel Payment',
-          metadata: { purpose: 'test_payment' }
-        });
+        Promise.resolve(window.createPiPayment({
+          amount: 1,
+          memo: 'SARA VIA demo travel booking (Pi Sandbox test)',
+          metadata: { purpose: 'sandbox_test_payment' }
+        })).catch(function () { /* the app already shows the error */ });
       }
     });
   };
