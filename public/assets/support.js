@@ -27,8 +27,8 @@
 
   const FAQ = [
     { q: { en: 'Is SARA VIA live?', ar: 'هل SARA VIA شغالة فعلاً؟' },
-      a: { en: 'The platform runs on Pi Testnet today: the full journey works end to end with test payments, and Mainnet readiness is on our roadmap.',
-           ar: 'المنصة شغالة على شبكة Pi التجريبية دلوقتي: كل الرحلة بتشتغل من الأول للآخر بمدفوعات تجريبية، والجاهزية للشبكة الرئيسية في خطتنا.' } },
+      a: { en: 'SARA VIA is a demo preview today: you can browse, plan and sign in with Pi, and payments are switched off until they are set up.',
+           ar: 'SARA VIA نسخة تجريبية دلوقتي: تقدري تتصفحي وتخططي وتسجلي دخول بـ Pi، والمدفوعات متوقفة لحد ما تتفعّل.' } },
     { q: { en: 'Do I need Pi to browse?', ar: 'محتاجة Pi عشان أتصفح؟' },
       a: { en: 'No. Browsing, searching and planning are open to everyone. Pi is only needed for payments and partner applications.',
            ar: 'لأ. التصفح والبحث والتخطيط متاحين للجميع. Pi مطلوب بس للمدفوعات وطلبات الشراكة.' } },
