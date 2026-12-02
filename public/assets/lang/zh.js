@@ -1,5 +1,6 @@
 window.SARAVIA_LANG = window.SARAVIA_LANG || {};
 window.SARAVIA_LANG.zh = {
+  'DEMO': '演示',
   'SARA VIA · GLOBAL TRAVEL · WEB3': 'SARA VIA · 全球旅行 · WEB3',
   'Discover the world. Travel differently.': '发现世界，与众不同地旅行。',
   'TRAVEL · WEB3': '旅行 · WEB3',
@@ -61,7 +62,7 @@ window.SARAVIA_LANG.zh = {
   'Explore': '探索', 'Destinations': '目的地', 'About': '关于', 'Contact': '联系我们',
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA。保留所有权利。',
   'Privacy Policy': '隐私政策', 'Terms of Service': '服务条款',
-  'PI TESTNET · WEB3 TRAVEL': 'PI 测试网 · WEB3 旅行',
+  'Pi DEMO · WEB3 TRAVEL': 'PI 演示 · WEB3 旅行',
   'SARA VIA Home': 'SARA VIA 首页', 'Main navigation': '主导航', 'Open menu': '打开菜单', 'Travel type': '出行类型', 'City or airport': '城市或机场', 'Swap locations': '交换地点', 'Where to?': '去哪里？',
   'Registered business name': '注册企业名称', 'Tell us about your service, locations and booking capabilities.': '请介绍你的服务、所在地和预订能力。'
 };
