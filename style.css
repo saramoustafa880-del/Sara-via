@@ -3381,3 +3381,24 @@ html[dir="rtl"] .hero-description {
   .svp-steps { grid-template-columns: 1fr; }
   .svp-bens { grid-template-columns: 1fr; }
 }
+
+/* ===== Hero entrance polish ===== */
+/* One-time rise-and-fade on the hero text column, staggered for rhythm.
+   The existing global prefers-reduced-motion block collapses this to instant. */
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow,
+.hero-title,
+.hero-description,
+.hero-actions,
+.hero-trust {
+  animation: heroRise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero-title { animation-delay: 0.08s; }
+.hero-description { animation-delay: 0.18s; }
+.hero-actions { animation-delay: 0.28s; }
+.hero-trust { animation-delay: 0.38s; }
