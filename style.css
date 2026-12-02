@@ -1,3 +1,6 @@
+/* concierge panel: respect hidden attribute */
+#svConcierge .svc-panel[hidden] { display: none; }
+
 /* =========================================================
    SARA VIA
    GLOBAL LUXURY TRAVEL · WEB3
