@@ -79,8 +79,10 @@
       lab.appendChild(el('span', null, ui()[f]));
       fs.appendChild(lab);
     });
-    const status = form.querySelector('.provider-form-status') || form.querySelector('[type="submit"]');
-    if (status) form.insertBefore(fs, status); else form.appendChild(fs);
+    const status = form.querySelector('.provider-form-status');
+    const submit = form.querySelector('[type="submit"]');
+    const anchor = (status && status.parentNode === form) ? status : (submit && submit.parentNode === form ? submit : null);
+    if (anchor) form.insertBefore(fs, anchor); else form.appendChild(fs);
   }
 
   function build() {
