@@ -20,6 +20,7 @@
     "dotenv": "^16.6.1",
     "express": "^5.1.0",
     "helmet": "^8.1.0",
+    "@stellar/stellar-sdk": "13.3.0",
     "serverless-http": "^3.2.0",
     "lucide-react": "^0.546.0",
     "react": "^19.0.0",
