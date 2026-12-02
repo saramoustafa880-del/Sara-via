@@ -99,11 +99,27 @@
     targets.forEach((s) => io.observe(s));
   }
 
+
+  /* Tasteful flight-path animation across the hero (desktop, reduced-motion off). */
+  function buildFlight() {
+    if (reduced || !hero || hero.querySelector('.sv-flight')) return;
+    const layer = document.createElement('div');
+    layer.className = 'sv-flight';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML =
+      '<svg class="sv-trail" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">' +
+      '<path d="M -4 74 C 22 58, 38 62, 55 40 S 86 16, 106 6" fill="none"/></svg>' +
+      '<svg class="sv-plane" viewBox="0 0 24 24" focusable="false">' +
+      '<path d="M2.7 12.8 21.3 3.2c.6-.3 1.3.5.9 1l-6.8 8.3 2.6 6.7c.2.6-.5 1.1-1 .7l-3.5-3.2-4.4 3.4c-.6.4-1.4-.2-1.2-.9l.8-4.5-5.7-.6c-.6-.1-.8-.9-.3-1.3Z" fill="currentColor"/></svg>';
+    hero.appendChild(layer);
+  }
+
   function init() {
     hero = document.querySelector('.hero-section');
     orbit = document.querySelector('.hero-destination-orbit');
     buildCards();
     buildStats();
+    buildFlight();
     parallax();
     scrollReveal();
   }
