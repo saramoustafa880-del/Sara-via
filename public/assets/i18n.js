@@ -1,7 +1,7 @@
 (() => {
   'use strict';
-  const LANGS = { en: 'English', ar: 'العربية', tr: 'Türkçe', es: 'Español', de: 'Deutsch', hi: 'हिन्दी', zh: '中文', ja: '日本語' };
-  const RTL = ['ar'];
+  const LANGS = { en: 'English', ar: 'العربية', tr: 'Türkçe', es: 'Español', de: 'Deutsch', hi: 'हिन्दी', zh: '中文', ja: '日本語', fr: 'Français', pt: 'Português', ru: 'Русский', it: 'Italiano', id: 'Bahasa Indonesia', ur: 'اردو', bn: 'বাংলা', fa: 'فارسی', ko: '한국어', vi: 'Tiếng Việt', nl: 'Nederlands', pl: 'Polski' };
+  const RTL = ['ar', 'ur', 'fa'];
   const STORE = 'sara-via-language';
   const nodeOrig = new WeakMap();
   const attrOrig = new WeakMap();
@@ -107,7 +107,21 @@
     apply(saved);
   }
 
+  /* Mobile navigation toggle: wires the header button to the menu panel. */
+  function initMobileMenu() {
+    const btn = document.getElementById('mobileMenuButton');
+    const nav = document.getElementById('mobileNavigation');
+    if (!btn || !nav) return;
+    const setOpen = (open) => {
+      nav.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      nav.setAttribute('aria-hidden', String(!open));
+    };
+    btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
+
   window.SaraViaI18n = { init, apply };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { init(); initMobileMenu(); });
+  else { init(); initMobileMenu(); }
 })();
