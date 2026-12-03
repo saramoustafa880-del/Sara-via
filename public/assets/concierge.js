@@ -353,7 +353,7 @@
     root = document.createElement('div');
     root.id = 'svConcierge';
     root.innerHTML =
-      '<button type="button" class="svc-fab" aria-expanded="false">✦</button>' +
+      '<button type="button" class="svc-fab" aria-expanded="false"><svg class="svc-s" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14" fill="none" stroke="#05101d" stroke-opacity=".28" stroke-width="1"/><path d="M21.6 9.9C20.6 7.9 18.7 6.8 16.1 6.8c-3.1 0-5.2 1.6-5.2 3.9 0 2.4 2 3.4 5.2 4.3 3.4.9 5.4 2 5.4 4.5 0 2.5-2.3 4.2-5.6 4.2-2.9 0-5-1.3-6.1-3.5" fill="none" stroke="#05101d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       '<div class="svc-panel" hidden>' +
         '<div class="svc-head"><div><div class="svc-title"></div><div class="svc-sub"></div></div>' +
         '<button type="button" class="svc-close" aria-label="close">×</button></div>' +
@@ -362,6 +362,11 @@
         '<button type="button" class="svc-plan"></button>' +
         '<form class="svc-form"><input type="text" class="svc-input" autocomplete="off"><button type="submit" class="svc-send"></button></form>' +
       '</div>';
+    if (!document.getElementById('svFabStyle')) {
+      const st = document.createElement('style'); st.id = 'svFabStyle';
+      st.textContent = '#svConcierge .svc-fab{display:flex;align-items:center;justify-content:center;padding:0;font-size:0;background:radial-gradient(circle at 32% 28%,#f6e7b0,#d9bd68 62%,#b8963f);box-shadow:0 8px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.35);transition:transform .2s ease,box-shadow .2s ease}#svConcierge .svc-fab:hover{transform:translateY(-2px) scale(1.04)}#svConcierge .svc-fab:focus-visible{outline:2px solid #fff;outline-offset:3px}#svConcierge .svc-fab .svc-s{display:block;width:32px;height:32px}@media(min-width:1600px){#svConcierge .svc-fab{width:64px;height:64px}#svConcierge .svc-fab .svc-s{width:38px;height:38px}}@media(prefers-reduced-motion:reduce){#svConcierge .svc-fab{transition:none}}';
+      document.head.appendChild(st);
+    }
     document.body.appendChild(root);
     const u = ui();
     const fab = root.querySelector('.svc-fab');
