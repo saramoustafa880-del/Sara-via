@@ -9,7 +9,6 @@ const path = require('path');
 
 const piAuthRouter = require('./routes/pi-auth');
 const piPaymentsRouter = require('./routes/pi-payments');
-const piA2uRouter = require('./routes/pi-a2u');
 const travelRouter = require('./routes/travel');
 const bookingsRouter = require('./routes/bookings');
 const providerApplicationsRouter = require('./routes/provider-applications');
@@ -251,7 +250,6 @@ app.use(
 |--------------------------------------------------------------------------
 */
 
-app.use('/api/payments/a2u', piA2uRouter);
 
 app.use(
   '/api/payments',
