@@ -528,6 +528,67 @@
 
   function reserve(item, nights, guests, totalPi, btn) { openBooking(item, nights, guests, totalPi, btn); }
 
+  /* ---------- Country > city destinations with photos (Pexels, self-hosted WebP) ---------- */
+  const COUNTRIES = [{ en: 'Türkiye', ar: 'تركيا', cities: [{"k":"istanbul","en":"Istanbul","ar":"إسطنبول","p":[{"a":"28-istanbul-1-480.webp","b":"27-istanbul-1-1200.webp","w":1200,"h":801,"t":"Cityscape of Istanbul with the View on Galata Tower","by":"Nesrin Öztürk","u":"https://www.pexels.com/photo/cityscape-of-istanbul-with-the-view-on-galata-tower-12122625/"},{"a":"30-istanbul-2-480.webp","b":"29-istanbul-2-1200.webp","w":1200,"h":746,"t":"Drone Shot of City Skyline under Cloudy Sky","by":"Özgür Sürmeli","u":"https://www.pexels.com/photo/drone-shot-of-city-skyline-under-cloudy-sky-11958968/"},{"a":"32-istanbul-3-480.webp","b":"31-istanbul-3-1200.webp","w":1200,"h":1800,"t":"Istanbul Cityscape with Bosphorus Bridge at Dusk","by":"Muhammed Şahin","u":"https://www.pexels.com/photo/istanbul-cityscape-with-bosphorus-bridge-at-dusk-34737531/"},{"a":"34-istanbul-4-480.webp","b":"33-istanbul-4-1200.webp","w":1200,"h":1800,"t":"Aerial View of Istanbul's Bosphorus and Cityscape","by":"Berna","u":"https://www.pexels.com/photo/aerial-view-of-istanbul-s-bosphorus-and-cityscape-28957808/"},{"a":"36-istanbul-5-480.webp","b":"35-istanbul-5-1200.webp","w":1200,"h":800,"t":"Istanbul Cityscape with Çamlıca Tower View","by":"Zülfü Demir","u":"https://www.pexels.com/photo/istanbul-cityscape-with-camlica-tower-view-40068115/"}]},{"k":"antalya","en":"Antalya","ar":"أنطاليا","p":[{"a":"4-antalya-1-480.webp","b":"3-antalya-1-1200.webp","w":1200,"h":800,"t":"Antalya Cityscape at Dusk Across the Sea","by":"Ahmet","u":"https://www.pexels.com/photo/antalya-cityscape-at-dusk-across-the-sea-30690755/"},{"a":"6-antalya-2-480.webp","b":"5-antalya-2-1200.webp","w":1200,"h":900,"t":"Coastal Cliffs and Cityscape in Antalya, Türkiye","by":"Yunus Terk","u":"https://www.pexels.com/photo/coastal-cliffs-and-cityscape-in-antalya-turkiye-39078259/"},{"a":"8-antalya-3-480.webp","b":"7-antalya-3-1200.webp","w":1200,"h":1600,"t":"Aerial View of Antalya Coastline at Day","by":"Afterglow","u":"https://www.pexels.com/photo/aerial-view-of-antalya-coastline-at-day-37793497/"},{"a":"10-antalya-4-480.webp","b":"9-antalya-4-1200.webp","w":1200,"h":801,"t":"Aerial View of Alanya City and Taurus Mountains","by":"Pho Tomass","u":"https://www.pexels.com/photo/aerial-view-of-alanya-city-and-taurus-mountains-33853256/"}]},{"k":"fethiye","en":"Fethiye","ar":"فتحية","p":[{"a":"22-fethiye-1-480.webp","b":"21-fethiye-1-1200.webp","w":1200,"h":800,"t":"Scenic View of Fethiye, Turkey Overlooking Aegean Sea","by":"Muzin Kahraman","u":"https://www.pexels.com/photo/scenic-view-of-fethiye-turkey-overlooking-aegean-sea-33466099/"},{"a":"24-fethiye-2-480.webp","b":"23-fethiye-2-1200.webp","w":1200,"h":798,"t":"Aerial View of the Shore in Oludeniz in Mugla Region, Turkey","by":"Ali Levlog","u":"https://www.pexels.com/photo/aerial-view-of-the-shore-in-oludeniz-in-mugla-region-turkey-17150969/"},{"a":"26-fethiye-3-480.webp","b":"25-fethiye-3-1200.webp","w":1200,"h":797,"t":"Aerial View of Oludeniz Beach in Fethiye","by":"Mahmut Yılmaz","u":"https://www.pexels.com/photo/aerial-view-of-oludeniz-beach-in-fethiye-39475568/"}]},{"k":"izmir","en":"Izmir","ar":"إزمير","p":[{"a":"38-izmir-1-480.webp","b":"37-izmir-1-1200.webp","w":1200,"h":730,"t":"Panoramic View of Izmir Cityscape and Mountains","by":"Doğan Alpaslan Demir","u":"https://www.pexels.com/photo/panoramic-view-of-izmir-cityscape-and-mountains-38552603/"},{"a":"40-izmir-2-480.webp","b":"39-izmir-2-1200.webp","w":1200,"h":1800,"t":"Aerial View of Izmir Cityscape with Mountain Background","by":"Havvanur Akın","u":"https://www.pexels.com/photo/aerial-view-of-izmir-cityscape-with-mountain-background-34207737/"},{"a":"42-izmir-3-480.webp","b":"41-izmir-3-1200.webp","w":1200,"h":800,"t":"İzmir","by":"Ferhat Sezek","u":"https://www.pexels.com/photo/izmir-27419734/"},{"a":"44-izmir-4-480.webp","b":"43-izmir-4-1200.webp","w":1200,"h":800,"t":"View of Skyscrapers in Izmir, Turkey seen from the Sea","by":"","u":"https://www.pexels.com/photo/view-of-skyscrapers-in-izmir-turkey-seen-from-the-sea-14267679/"}]},{"k":"cappadocia","en":"Cappadocia","ar":"كابادوكيا","p":[{"a":"12-cappadocia-1-480.webp","b":"11-cappadocia-1-1200.webp","w":1200,"h":800,"t":"Stunning Landscapes of Cappadocia, Türkiye","by":"Cihan Çimen","u":"https://www.pexels.com/photo/stunning-landscapes-of-cappadocia-turkiye-34732692/"},{"a":"14-cappadocia-2-480.webp","b":"13-cappadocia-2-1200.webp","w":1200,"h":800,"t":"Aerial View of Göreme in Cappadocia, Turkey","by":"Hasan Yılmaz","u":"https://www.pexels.com/photo/aerial-view-of-goreme-in-cappadocia-turkey-34012265/"},{"a":"16-cappadocia-3-480.webp","b":"15-cappadocia-3-1200.webp","w":1200,"h":800,"t":"Landscape of Cappadocia with Uchisar Castle","by":"Mikhail Nilov","u":"https://www.pexels.com/photo/landscape-of-cappadocia-with-uchisar-castle-8321343/"},{"a":"18-cappadocia-4-480.webp","b":"17-cappadocia-4-1200.webp","w":1200,"h":800,"t":"Aerial View of Cappadocia's Unique Landscape","by":"","u":"https://www.pexels.com/photo/aerial-view-of-cappadocia-s-unique-landscape-37378759/"},{"a":"20-cappadocia-5-480.webp","b":"19-cappadocia-5-1200.webp","w":1200,"h":800,"t":"Aerial View of Goreme in Cappadocia, Turkey","by":"","u":"https://www.pexels.com/photo/aerial-view-of-goreme-in-cappadocia-turkey-14558156/"}]},{"k":"uzungol","en":"Uzungöl (Trabzon)","ar":"أوزونغول (طرابزون)","p":[{"a":"52-uzungol-1-480.webp","b":"51-uzungol-1-1200.webp","w":1200,"h":1800,"t":"Tranquil Uzungöl Lake Surrounded by Lush Forest in Trabzon","by":"Lidya Işık","u":"https://www.pexels.com/photo/tranquil-uzungol-lake-surrounded-by-lush-forest-in-trabzon-34148960/"},{"a":"54-uzungol-2-480.webp","b":"53-uzungol-2-1200.webp","w":1200,"h":2134,"t":"Aerial View of Uzungöl in Trabzon, Türkiye","by":"","u":"https://www.pexels.com/photo/aerial-view-of-uzungol-in-trabzon-turkiye-29512351/"},{"a":"56-uzungol-3-480.webp","b":"55-uzungol-3-1200.webp","w":1200,"h":795,"t":"Scenic Uzungol Village by Lake in Forest Mountain Valley","by":"Esra Kaya","u":"https://www.pexels.com/photo/scenic-uzungol-village-by-lake-in-forest-mountain-valley-27076572/"},{"a":"58-uzungol-4-480.webp","b":"57-uzungol-4-1200.webp","w":1200,"h":800,"t":"Snowy Lake Uzungöl in Winter Landscape","by":"İsmail Altın","u":"https://www.pexels.com/photo/snowy-lake-uzungol-in-winter-landscape-35701520/"},{"a":"60-uzungol-5-480.webp","b":"59-uzungol-5-1200.webp","w":1200,"h":800,"t":"Scenic View of Uzungöl Village in Trabzon, Türkiye","by":"","u":"https://www.pexels.com/photo/scenic-view-of-uzungol-village-in-trabzon-turkiye-38777190/"}]},{"k":"sapanca","en":"Sapanca (Sakarya)","ar":"سبانجا (سكاريا)","p":[{"a":"46-sapanca-1-480.webp","b":"45-sapanca-1-1200.webp","w":1200,"h":1599,"t":"Tranquil Lonely Boat on Foggy Sapanca Lake","by":"Tolga Ahmetler","u":"https://www.pexels.com/photo/tranquil-lonely-boat-on-foggy-sapanca-lake-35428555/"},{"a":"48-sapanca-2-480.webp","b":"47-sapanca-2-1200.webp","w":1200,"h":800,"t":"Serene Boat Ride on Foggy Lake in Türkiye","by":"Tolga Ahmetler","u":"https://www.pexels.com/photo/serene-boat-ride-on-foggy-lake-in-turkiye-35428558/"},{"a":"50-sapanca-3-480.webp","b":"49-sapanca-3-1200.webp","w":1200,"h":800,"t":"Scenic Autumn Landscape in Sakarya, Turkey","by":"Büşranur","u":"https://www.pexels.com/photo/scenic-autumn-landscape-in-sakarya-turkey-37271844/"}]}] }];
+  const PH = '/assets/photos/';
+  const CT = {
+    en: { kick: 'DESTINATIONS', title: 'Explore by country', sub: 'Pick a country, then a city. Photos are free-licence images, credited on the Photo credits page.', trips: 'See sample trips', credit: 'Photo', on: 'on Pexels', credits: 'Photo credits', demo: 'Sample trips are demo only.' },
+    ar: { kick: 'الوجهات', title: 'استكشفي حسب الدولة', sub: 'اختاري دولة ثم مدينة. الصور بتراخيص مجانية ومذكورة في صفحة حقوق الصور.', trips: 'شاهدي رحلات تجريبية', credit: 'صورة', on: 'على Pexels', credits: 'حقوق الصور', demo: 'الرحلات تجريبية فقط.' }
+  };
+  const ctx = () => CT[(document.documentElement.lang || 'en').slice(0, 2)] || CT.en;
+  const isAr = () => (document.documentElement.lang || 'en').slice(0, 2) === 'ar';
+  let ctState = { country: 0, city: 0 };
+  function buildCountries() {
+    let sec = document.getElementById('svCountries');
+    if (!sec) {
+      sec = el('section', 'svc-wrap'); sec.id = 'svCountries';
+      const anchor = document.getElementById('svTrips');
+      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor); else return;
+    }
+    const t = ctx(); const C = COUNTRIES[ctState.country]; const city = C.cities[ctState.city];
+    sec.textContent = '';
+    const head = el('div', 'svt-head'); head.appendChild(el('span', 'svt-kick', t.kick)); head.appendChild(el('h2', null, t.title)); head.appendChild(el('p', null, t.sub)); sec.appendChild(head);
+    sec.appendChild(el('h3', 'svc-country', isAr() ? C.ar : C.en));
+    const chipsRow = el('div', 'svt-chips'); chipsRow.setAttribute('role', 'group');
+    C.cities.forEach((c, i) => { const b = el('button', 'svt-chip' + (i === ctState.city ? ' on' : ''), isAr() ? c.ar : c.en); b.type = 'button'; b.setAttribute('aria-pressed', i === ctState.city ? 'true' : 'false'); b.addEventListener('click', () => { ctState.city = i; buildCountries(); }); chipsRow.appendChild(b); });
+    sec.appendChild(chipsRow);
+    const g = el('div', 'svc-grid');
+    city.p.forEach((p, i) => {
+      const fig = el('figure', 'svc-fig' + (i === 0 ? ' big' : ''));
+      const im = document.createElement('img');
+      im.src = PH + p.a; im.srcset = PH + p.a + ' 480w, ' + PH + p.b + ' 1200w'; im.sizes = i === 0 ? '(max-width:700px) 100vw, 66vw' : '(max-width:700px) 100vw, 33vw';
+      im.width = p.w; im.height = p.h; im.loading = 'lazy'; im.decoding = 'async'; im.alt = p.t + (isAr() ? '' : '') ; im.referrerPolicy = 'no-referrer';
+      fig.appendChild(im);
+      fig.appendChild(el('figcaption', null, t.credit + (p.by ? ': ' + p.by : '') + ' ' + t.on));
+      g.appendChild(fig);
+    });
+    sec.appendChild(g);
+    const row = el('p', 'svc-actions');
+    const tb = el('button', 'svb-btn p', t.trips); tb.type = 'button';
+    tb.addEventListener('click', () => { const q = city.en.split(' ')[0]; try { if (window.SaraViaTrips) window.SaraViaTrips.open(q, true); } catch (_) {} });
+    row.appendChild(tb);
+    const a = el('a', 'svc-credit', t.credits); a.href = '/credits'; row.appendChild(a);
+    sec.appendChild(row);
+  }
+  function addCountriesStyle() {
+    if (document.getElementById('svcStyle')) return;
+    const s = document.createElement('style'); s.id = 'svcStyle';
+    s.textContent = [
+      '.svc-wrap{margin:34px auto 0;max-width:1120px;padding:0 4px;scroll-margin-top:90px}',
+      '.svc-country{font:400 30px/1.1 "Instrument Serif",Georgia,serif;color:#fff;margin:6px 0 10px;text-align:center}',
+      '.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}',
+      '.svc-fig{margin:0;border-radius:16px;overflow:hidden;background:#0a1626;border:1px solid rgba(255,255,255,.08);position:relative}',
+      '.svc-fig.big{grid-column:span 2;grid-row:span 2}',
+      '.svc-fig img{display:block;width:100%;height:100%;min-height:180px;object-fit:cover;aspect-ratio:3/2}',
+      '.svc-fig.big img{aspect-ratio:auto}',
+      '.svc-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font-size:12px;color:#e6edf5;background:linear-gradient(transparent,rgba(3,8,16,.82))}',
+      '.svc-actions{display:flex;gap:16px;align-items:center;justify-content:center;margin:18px 0 0;flex-wrap:wrap}',
+      '.svc-credit{color:#d9bd68;font-size:14px}',
+      '@media(max-width:700px){.svc-grid{grid-template-columns:1fr}.svc-fig.big{grid-column:auto;grid-row:auto}.svc-fig img,.svc-fig.big img{aspect-ratio:3/2;min-height:0}}'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+
   function chips(list, onPick) {
     chipsEl.innerHTML = '';
     list.forEach((name) => {
@@ -737,6 +798,9 @@
   function start() {
     injectStyle();
     addBookingStyle();
+    addCountriesStyle();
+    setTimeout(buildCountries, 500);
+    setTimeout(buildCountries, 1800);
     setTimeout(footerLinks, 400);
     interceptSearch();
     interceptVibe();
@@ -748,7 +812,7 @@
     setTimeout(buildContact, 300);
     setTimeout(buildContact, 1500);
     setTimeout(wireDestinationCards, 800);
-    new MutationObserver(() => { renderHead(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    new MutationObserver(() => { renderHead(); buildCountries(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     window.SaraViaTrips = { catalog: ALL, search: runSearch, open: openDestination, points: getPoints };
   }
 
