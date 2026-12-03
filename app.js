@@ -114,7 +114,7 @@ async function initializeSearch() {
             const status = $('#piStatus');
             if (status) status.textContent = resultCount ? JSON.stringify(results, null, 2) : 'The configured provider returned no results.';
             showNotification(resultCount + ' provider result(s) retrieved.', 'success');
-        } catch (error) { showNotification(getErrorMessage(error), 'error'); }
+        } catch (error) { showNotification('Live search is not available in this demo. Try the sample trips below.', 'error'); }
         finally { if (button) button.disabled = false; }
     });
 }
