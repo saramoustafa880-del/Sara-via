@@ -562,7 +562,7 @@
       im.src = PH + p.a; im.srcset = PH + p.a + ' 480w, ' + PH + p.b + ' 1200w'; im.sizes = i === 0 ? '(max-width:700px) 100vw, 66vw' : '(max-width:700px) 100vw, 33vw';
       im.width = p.w; im.height = p.h; im.loading = 'lazy'; im.decoding = 'async'; im.alt = p.t + (isAr() ? '' : '') ; im.referrerPolicy = 'no-referrer';
       fig.appendChild(im);
-      fig.appendChild(el('figcaption', null, t.credit + (p.by ? ': ' + p.by : '') + ' ' + t.on));
+      /* Photographer credits live on the Photo credits page, linked from the footer. */
       g.appendChild(fig);
     });
     sec.appendChild(g);
