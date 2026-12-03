@@ -39,7 +39,6 @@ async function db(path, method, body) {
     method: method || 'GET',
     headers: {
       apikey: SUPABASE_KEY,
-      Authorization: 'Bearer ' + SUPABASE_KEY,
       'Content-Type': 'application/json',
       Accept: 'application/json',
       Prefer: 'return=representation'
