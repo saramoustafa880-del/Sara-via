@@ -10,9 +10,9 @@
 
   const UI = {
     en: {
-      kick: 'SAMPLE TRIPS', title: 'Curated trips, priced in Pi', sub: 'Demo packages for illustration. Prices are shown in Pi only. Nothing here is a real booking.',
+      kick: 'SAMPLE TRIPS', title: 'Curated trips, priced in Pi', sub: 'Demo packages for illustration. These are demo prices in Test-Pi, scaled down for the demo. Nothing here is a real booking.',
       demo: 'DEMO SAMPLE', perPerson: 'per person', nights: 'nights', night: 'night', total: 'Total for', guest: 'guest', guests: 'guests',
-      reserve: 'Reserve with Pi', depositNote: 'Testnet demo deposit: 0.1 Test-Pi. The full price is shown for illustration only. No real money moves and nothing is booked.',
+      reserve: 'Reserve with Pi', depositNote: 'Testnet demo deposit: 0.1 Test-Pi. Prices are demo prices for illustration only. No real money moves and nothing is booked.',
       results: 'results for', all: 'Showing all samples in this category', none: 'No sample matches that search. Try one of these:', clear: 'Clear',
       fromLabel: 'From', stay: 'Flight + stay', flight: 'Flight', cruise: 'Cruise', experience: 'Experience', transfer: 'Transfer',
       paid: 'Demo deposit received on Pi Testnet. Payment ID', piNeeded: 'To connect your Pi account or pay, open SARA VIA in Pi Browser (or the Pi Sandbox). Outside Pi these actions cannot run.',
@@ -23,9 +23,9 @@
       more: 'Browse all trips', points: 'Demo points', pointsNote: 'Earn demo points with each reservation. Points are non-transferable, saved on this device only and have no value.', earned: 'points added', popular: 'Popular destinations', free: 'Search by city name, for example Istanbul, Paris or Maldives.'
     },
     ar: {
-      kick: 'رحلات نموذجية', title: 'رحلات مختارة بسعر Pi', sub: 'باقات تجريبية للعرض فقط. الأسعار بـ Pi فقط. لا يوجد حجز حقيقي هنا.',
+      kick: 'رحلات نموذجية', title: 'رحلات مختارة بسعر Pi', sub: 'باقات تجريبية للعرض فقط. هذه أسعار تجريبية بعملة Test-Pi مخفّضة للعرض. لا يوجد حجز حقيقي هنا.',
       demo: 'نموذج تجريبي', perPerson: 'للشخص', nights: 'ليالي', night: 'ليلة', total: 'الإجمالي لـ', guest: 'ضيف', guests: 'ضيوف',
-      reserve: 'احجز بـ Pi', depositNote: 'عربون تجريبي على شبكة Testnet: 0.1 Test-Pi. السعر الكامل للعرض فقط. لا تتحرك أموال حقيقية ولا يتم حجز أي شيء.',
+      reserve: 'احجز بـ Pi', depositNote: 'عربون تجريبي على شبكة Testnet: 0.1 Test-Pi. الأسعار تجريبية للعرض فقط. لا تتحرك أموال حقيقية ولا يتم حجز أي شيء.',
       results: 'نتائج عن', all: 'عرض كل النماذج في هذه الفئة', none: 'لا يوجد نموذج مطابق لبحثك. جرّبي واحدًا من هذه:', clear: 'مسح',
       fromLabel: 'من', stay: 'طيران + إقامة', flight: 'طيران', cruise: 'رحلة بحرية', experience: 'تجربة', transfer: 'انتقال',
       paid: 'تم استلام العربون التجريبي على Pi Testnet. رقم الدفع', piNeeded: 'لربط حساب Pi أو الدفع افتحي SARA VIA داخل متصفح Pi (أو Pi Sandbox). خارج Pi لا تعمل هذه الأزرار.',
@@ -98,7 +98,9 @@
   const u = () => Object.assign({}, UI.en, UI[lang()] || {});
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\u0600-\u06ff ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const el = (tag, cls, text) => { const d = document.createElement(tag); if (cls) d.className = cls; if (text != null) d.textContent = text; return d; };
-  const fmt = (n) => (Math.round(n * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' π';
+  const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' π';
+  /* Demo prices: per person 0.1 to 0.5 Test-Pi, rising with trip length and category (about 0.2 to 1 for 2 guests). */
+  const demoPi = (units) => Math.round((0.1 + 0.4 * Math.pow(Math.min(units, 693) / 693, 0.8)) * 100) / 100;
   const discount = (n) => (n >= 7 ? 0.9 : n >= 5 ? 0.95 : 1);
   const stayPrice = (item, n) => Math.round(item.night * n * discount(n));
   const typeLabel = (t) => u()[{ stay: 'stay', flight: 'flight', cruise: 'cruise', experience: 'experience', transfer: 'transfer' }[t]];
@@ -241,8 +243,9 @@
     const paintPrice = () => {
       const per = calc();
       price.textContent = '';
-      price.appendChild(document.createTextNode(fmt(per * guests)));
-      const small = el('small', null, t.total + ' ' + guests + ' ' + (guests === 1 ? t.guest : t.guests) + ' (' + fmt(per) + ' ' + t.perPerson + ')' + (state.n ? ', ' + state.n + ' ' + t.nights : (item.dur ? ', ' + item.dur : '')));
+      const dper = demoPi(per);
+      price.appendChild(document.createTextNode(fmt(dper * guests)));
+      const small = el('small', null, t.total + ' ' + guests + ' ' + (guests === 1 ? t.guest : t.guests) + ' (' + fmt(dper) + ' ' + t.perPerson + ')' + (state.n ? ', ' + state.n + ' ' + t.nights : (item.dur ? ', ' + item.dur : '')));
       price.appendChild(small);
     };
 
@@ -272,7 +275,7 @@
     btn.type = 'button';
     const msg = el('div', 'svt-msg');
     msg.setAttribute('role', 'status');
-    btn.addEventListener('click', () => reserve(item, state.n, guests, calc() * guests, btn, msg));
+    btn.addEventListener('click', () => reserve(item, state.n, guests, Math.round(demoPi(calc()) * guests * 100) / 100, btn, msg));
     card.appendChild(btn);
     card.appendChild(el('div', 'svt-note', t.depositNote));
     card.appendChild(msg);
