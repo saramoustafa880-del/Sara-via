@@ -8,8 +8,8 @@
   const el = (tag, cls, text) => { const d = document.createElement(tag); if (cls) d.className = cls; if (text != null) d.textContent = text; return d; };
 
   const I18N = {
-    en: { from: 'from', stats: [['20', 'languages'], ['24/7', 'concierge'], ['π', 'Pi Web3 native']] },
-    ar: { from: 'ابتداءً من', stats: [['20', 'لغة'], ['24/7', 'كونسيرج'], ['π', 'Pi Web3 أصيل']] }
+    en: { from: 'sample from', stats: [['20', 'languages'], ['24/7', 'guided assistant'], ['Pi', 'works with Pi (Testnet demo)']] },
+    ar: { from: 'مثال ابتداءً من', stats: [['20', 'لغة'], ['24/7', 'مساعد موجّه'], ['Pi', 'يعمل مع Pi (تجربة Testnet)']] }
   };
   const ui = () => I18N[lang()] || I18N.en;
 
