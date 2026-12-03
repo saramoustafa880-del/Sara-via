@@ -578,7 +578,7 @@
     const s = document.createElement('style'); s.id = 'svcStyle';
     s.textContent = [
       '.svc-wrap{margin:34px auto 0;max-width:1120px;padding:0 4px;scroll-margin-top:90px}',
-      '.svc-country{font:500 32px/1.15 "Playfair Display",Georgia,serif;letter-spacing:-.5px;color:#fff;margin:6px 0 10px;text-align:center}',
+      '.svc-country{font:500 32px/1.15 "Playfair Display",Georgia,serif;letter-spacing:-.4px;color:#fff;margin:6px 0 10px;text-align:center}',
       '.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}',
       '.svc-fig{margin:0;border-radius:16px;overflow:hidden;background:#0a1626;border:1px solid rgba(255,255,255,.08);position:relative}',
       '.svc-fig.big{grid-column:span 2;grid-row:span 2}',
