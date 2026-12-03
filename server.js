@@ -10,6 +10,7 @@ const path = require('path');
 const piAuthRouter = require('./routes/pi-auth');
 const piPaymentsRouter = require('./routes/pi-payments');
 const piA2uRouter = require('./routes/pi-a2u');
+const reviewsRouter = require('./routes/reviews');
 const travelRouter = require('./routes/travel');
 const bookingsRouter = require('./routes/bookings');
 const providerApplicationsRouter = require('./routes/provider-applications');
@@ -112,6 +113,7 @@ app.use('/api/auth', rateLimit('auth', 30, 60 * 1000));
 app.use('/api/payments/a2u', rateLimit('a2u', 5, 60 * 1000));
 app.use('/api/bookings', rateLimit('book', 20, 60 * 1000));
 app.use('/api/providers', rateLimit('prov', 10, 60 * 1000));
+app.use('/api/reviews', rateLimit('rev', 15, 60 * 1000));
 
 const allowedOrigins = (process.env.CORS_ORIGIN || '').split(',').map(value => value.trim()).filter(Boolean);
 app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : false, credentials: true }));
@@ -261,6 +263,7 @@ app.use(
 app.use('/api/travel', travelRouter);
 app.use('/api/bookings', bookingsRouter);
 app.use('/api/providers', providerApplicationsRouter);
+app.use('/api/reviews', reviewsRouter);
 
 /*
 |--------------------------------------------------------------------------
