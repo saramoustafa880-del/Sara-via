@@ -105,6 +105,8 @@ router.get('/me', async (req, res) => {
       });
     }
 
+    console.log('[SARA VIA] sign-in', data && data.uid, data && data.username);
+
     return res.status(200).json({
       success: true,
       authenticated: true,

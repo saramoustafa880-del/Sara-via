@@ -1,29 +1,29 @@
-/* SARA VIA Traveler Stories - review cards with Verified Pi traveler badge.
-   DESIGN PREVIEW: sample cards to show the badge UI; not real customer reviews yet. */
+/* SARA VIA Traveler Stories - sample review cards (illustrative only, not real reviews).
+   DESIGN PREVIEW: labeled as samples; not real customer reviews. */
 (() => {
   'use strict';
 
   const UI = {
-    en: { title: 'Traveler stories', sub: 'Trips planned and paid with Pi.', badge: 'Verified Pi traveler', preview: 'Design preview - sample cards, real reviews arrive with the first bookings.' },
-    ar: { title: 'قصص المسافرين', sub: 'رحلات خُطط لها ودُفعت بـ Pi.', badge: 'مسافر Pi موثّق', preview: 'معاينة تصميم - بطاقات تجريبية، والتقييمات الحقيقية تأتي مع أول الحجوزات.' },
-    tr: { title: 'Gezgin hikayeleri', sub: 'Pi ile planlanan ve ödenen geziler.', badge: 'Doğrulanmış Pi gezgini', preview: 'Tasarım önizlemesi - örnek kartlar.' },
-    es: { title: 'Historias de viajeros', sub: 'Viajes planeados y pagados con Pi.', badge: 'Viajero Pi verificado', preview: 'Vista previa de diseño - tarjetas de muestra.' },
-    de: { title: 'Reisende Geschichten', sub: 'Mit Pi geplante und bezahlte Reisen.', badge: 'Verifizierter Pi-Reisender', preview: 'Design-Vorschau - Beispielkarten.' },
-    hi: { title: 'यात्रियों की कहानियाँ', sub: 'Pi से योजित और भुगतान की गई यात्राएँ।', badge: 'सत्यापित Pi यात्री', preview: 'डिज़ाइन पूर्वावलोकन - नमूना कार्ड।' },
-    zh: { title: '旅行者故事', sub: '用 Pi 规划和支付的旅行。', badge: '已验证 Pi 旅行者', preview: '设计预览 - 示例卡片。' },
-    ja: { title: '旅行者のストーリー', sub: 'Piで計画・支払いされた旅行。', badge: '認証済みPi旅行者', preview: 'デザインプレビュー - サンプルカード。' },
-    fr: { title: 'Récits de voyageurs', sub: 'Voyages planifiés et payés en Pi.', badge: 'Voyageur Pi vérifié', preview: 'Aperçu design - cartes d\'exemple.' },
-    pt: { title: 'Histórias de viajantes', sub: 'Viagens planejadas e pagas com Pi.', badge: 'Viajante Pi verificado', preview: 'Prévia de design - cartões de exemplo.' },
-    ru: { title: 'Истории путешественников', sub: 'Путешествия, спланированные и оплаченные в Pi.', badge: 'Проверенный Pi-путешественник', preview: 'Дизайн-превью - примеры карточек.' },
-    it: { title: 'Storie di viaggiatori', sub: 'Viaggi pianificati e pagati con Pi.', badge: 'Viaggiatore Pi verificato', preview: 'Anteprima design - schede di esempio.' },
-    id: { title: 'Kisah pelancong', sub: 'Perjalanan yang direncanakan dan dibayar dengan Pi.', badge: 'Pelancong Pi terverifikasi', preview: 'Pratinjau desain - kartu contoh.' },
-    ur: { title: 'مسافروں کی کہانیاں', sub: 'Pi سے منصوبہ بند اور ادا کی گئی سفریں۔', badge: 'تصدیق شدہ Pi مسافر', preview: 'ڈیزائن پیش منظر - نمونہ کارڈ۔' },
-    bn: { title: 'ভ্রমণকারীদের গল্প', sub: 'Pi দিয়ে পরিকল্পিত ও পরিশোধিত ভ্রমণ।', badge: 'যাচাইকৃত Pi ভ্রমণকারী', preview: 'ডিজাইন প্রিভিউ - নমুনা কার্ড।' },
-    fa: { title: 'داستان‌های مسافران', sub: 'سفرهای برنامه‌ریزی‌شده و پرداخت‌شده با Pi.', badge: 'مسافر تأییدشده Pi', preview: 'پیش‌نمایش طراحی - کارت‌های نمونه.' },
-    ko: { title: '여행자 이야기', sub: 'Pi로 계획하고 결제한 여행.', badge: '인증된 Pi 여행자', preview: '디자인 미리보기 - 샘플 카드.' },
-    vi: { title: 'Câu chuyện du khách', sub: 'Chuyến đi được lên kế hoạch và thanh toán bằng Pi.', badge: 'Du khách Pi đã xác minh', preview: 'Xem trước thiết kế - thẻ mẫu.' },
-    nl: { title: 'Verhalen van reizigers', sub: 'Reizen gepland en betaald met Pi.', badge: 'Geverifieerde Pi-reiziger', preview: 'Ontwerppreview - voorbeeldkaarten.' },
-    pl: { title: 'Historie podróżnych', sub: 'Podróże zaplanowane i opłacone w Pi.', badge: 'Zweryfikowany podróżny Pi', preview: 'Podgląd projektu - przykładowe karty.' }
+    en: { title: 'Sample reviews', sub: 'Illustrative examples of how traveler reviews will look.', badge: 'Sample', preview: 'Sample reviews for illustration only. They are not from real customers. Bookings are simulated.' },
+    ar: { title: 'تقييمات نموذجية', sub: 'أمثلة توضيحية لشكل تقييمات المسافرين.', badge: 'نموذج', preview: 'تقييمات نموذجية للتوضيح فقط، وليست من عملاء حقيقيين. الحجوزات تجريبية.' },
+    tr: { title: 'Örnek yorumlar', sub: 'Gezgin yorumlarının nasıl görüneceğini gösteren örnekler.', badge: 'Örnek', preview: 'Yalnızca örnek amaçlı yorumlardır, gerçek müşterilerden gelmez. Rezervasyonlar simülasyondur.' },
+    es: { title: 'Reseñas de ejemplo', sub: 'Ejemplos ilustrativos de cómo se verán las reseñas.', badge: 'Ejemplo', preview: 'Reseñas de ejemplo solo para ilustrar. No son de clientes reales. Las reservas son simuladas.' },
+    de: { title: 'Beispielbewertungen', sub: 'Illustrative Beispiele, wie Reisebewertungen aussehen werden.', badge: 'Beispiel', preview: 'Beispielbewertungen nur zur Veranschaulichung, nicht von echten Kunden. Buchungen sind simuliert.' },
+    hi: { title: 'नमूना समीक्षाएँ', sub: 'यात्री समीक्षाएँ कैसी दिखेंगी, इसके उदाहरण।', badge: 'नमूना', preview: 'केवल उदाहरण के लिए नमूना समीक्षाएँ, असली ग्राहकों की नहीं। बुकिंग सिम्युलेटेड हैं।' },
+    zh: { title: '示例评价', sub: '旅行者评价展示效果的示例。', badge: '示例', preview: '仅为示例评价，并非真实客户所写。预订为模拟。' },
+    ja: { title: 'サンプルレビュー', sub: '旅行者レビューの表示例です。', badge: 'サンプル', preview: '説明用のサンプルレビューで、実際のお客様のものではありません。予約はシミュレーションです。' },
+    fr: { title: 'Avis d\'exemple', sub: 'Exemples illustrant l\'apparence des avis voyageurs.', badge: 'Exemple', preview: 'Avis d\'exemple à titre d\'illustration uniquement, pas de vrais clients. Les réservations sont simulées.' },
+    pt: { title: 'Avaliações de exemplo', sub: 'Exemplos ilustrativos de como as avaliações serão exibidas.', badge: 'Exemplo', preview: 'Avaliações de exemplo apenas para ilustração, não de clientes reais. As reservas são simuladas.' },
+    ru: { title: 'Примеры отзывов', sub: 'Иллюстративные примеры того, как будут выглядеть отзывы.', badge: 'Пример', preview: 'Примеры отзывов только для иллюстрации, не от реальных клиентов. Бронирования имитируются.' },
+    it: { title: 'Recensioni di esempio', sub: 'Esempi illustrativi di come appariranno le recensioni.', badge: 'Esempio', preview: 'Recensioni di esempio solo a scopo illustrativo, non di clienti reali. Le prenotazioni sono simulate.' },
+    id: { title: 'Contoh ulasan', sub: 'Contoh ilustrasi tampilan ulasan pelancong.', badge: 'Contoh', preview: 'Contoh ulasan hanya untuk ilustrasi, bukan dari pelanggan nyata. Pemesanan bersifat simulasi.' },
+    ur: { title: 'نمونہ جائزے', sub: 'مسافروں کے جائزے کیسے نظر آئیں گے، اس کی مثالیں۔', badge: 'نمونہ', preview: 'صرف وضاحت کے لیے نمونہ جائزے، اصل صارفین کے نہیں۔ بکنگز فرضی ہیں۔' },
+    bn: { title: 'নমুনা রিভিউ', sub: 'ভ্রমণকারীদের রিভিউ কেমন দেখাবে তার উদাহরণ।', badge: 'নমুনা', preview: 'শুধু উদাহরণের জন্য নমুনা রিভিউ, প্রকৃত গ্রাহকের নয়। বুকিং সিমুলেটেড।' },
+    fa: { title: 'نظرات نمونه', sub: 'نمونه‌هایی برای نشان دادن شکل نظرات مسافران.', badge: 'نمونه', preview: 'نظرات نمونه فقط برای توضیح هستند و از مشتریان واقعی نیستند. رزروها شبیه‌سازی شده‌اند.' },
+    ko: { title: '샘플 리뷰', sub: '여행자 리뷰가 어떻게 보일지 보여주는 예시입니다.', badge: '샘플', preview: '설명용 샘플 리뷰이며 실제 고객의 리뷰가 아닙니다. 예약은 시뮬레이션입니다.' },
+    vi: { title: 'Đánh giá mẫu', sub: 'Ví dụ minh họa cách hiển thị đánh giá của du khách.', badge: 'Mẫu', preview: 'Đánh giá mẫu chỉ để minh họa, không phải từ khách hàng thật. Việc đặt chỗ là mô phỏng.' },
+    nl: { title: 'Voorbeeldbeoordelingen', sub: 'Illustratieve voorbeelden van hoe reizigersbeoordelingen eruitzien.', badge: 'Voorbeeld', preview: 'Voorbeeldbeoordelingen alleen ter illustratie, niet van echte klanten. Boekingen zijn gesimuleerd.' },
+    pl: { title: 'Przykładowe opinie', sub: 'Przykłady pokazujące, jak będą wyglądać opinie podróżnych.', badge: 'Przykład', preview: 'Przykładowe opinie tylko w celach poglądowych, nie od prawdziwych klientów. Rezerwacje są symulowane.' }
   };
 
   const REVIEWS = [

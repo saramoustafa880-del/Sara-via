@@ -232,6 +232,21 @@ function verifyPaymentForSaraVia(payment) {
     return { valid: false, code: 'INVALID_PAYMENT_AMOUNT', message: 'Payment amount must be a positive finite value.' };
   }
 
+  /*
+   * Testnet demo: only the fixed demo deposit is accepted, so a tampered
+   * client cannot create a payment with any other amount.
+   */
+  if (APP_ENV === 'testnet') {
+    const expected = Number(process.env.DEMO_DEPOSIT_PI || 0.1);
+    if (Math.abs(amount - expected) > 1e-9) {
+      return { valid: false, code: 'INVALID_PAYMENT_AMOUNT', message: 'Payment amount does not match the fixed demo deposit.' };
+    }
+    const purpose = payment.metadata && payment.metadata.purpose;
+    if (purpose !== 'testnet_demo_deposit') {
+      return { valid: false, code: 'INVALID_PAYMENT_PURPOSE', message: 'Payment purpose is not accepted.' };
+    }
+  }
+
   return {
     valid: true
   };
