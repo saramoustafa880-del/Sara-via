@@ -75,7 +75,7 @@
     render();
   }
 
-  const start = () => build();
+  const start = () => {}; /* sample review cards hidden until real reviews exist */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   new MutationObserver(() => { if (root) render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
