@@ -14,9 +14,11 @@
     { key: 'Paris', label: 'Eiffel Tower, Paris', svg: (i) => grad(i) +
       '<polygon points="50,6 42,44 33,92 44,92 50,64" fill="' + A(i) + '"/><polygon points="50,6 58,44 67,92 56,92 50,64" fill="' + B(i) + '"/>' +
       '<rect x="38" y="46" width="24" height="3" fill="' + GOLD_L + '"/><rect x="35" y="72" width="30" height="3" fill="' + GOLD_L + '"/><rect x="48.5" y="0" width="3" height="8" fill="' + GOLD_M + '"/>' },
-    { key: 'Dubai', label: 'Skyline spire, Dubai', svg: (i) => grad(i) +
-      '<polygon points="50,2 46,28 44,60 38,94 50,94" fill="' + A(i) + '"/><polygon points="50,2 54,28 56,60 62,94 50,94" fill="' + B(i) + '"/>' +
-      '<polygon points="30,60 40,50 40,94 30,94" fill="' + A(i) + '" opacity=".7"/><polygon points="70,66 60,56 60,94 70,94" fill="' + B(i) + '" opacity=".7"/>' },
+    { key: 'Dubai', label: 'Sail-shaped hotel and skyline, Dubai', svg: (i) => grad(i) +
+      '<path d="M22 88 L22 24 Q52 34 70 88 Z" fill="' + B(i) + '"/><path d="M22 88 L22 24 L28 30 L28 88 Z" fill="' + A(i) + '"/>' +
+      '<rect x="20.5" y="10" width="3" height="16" fill="' + GOLD_L + '"/>' +
+      '<rect x="74" y="62" width="9" height="26" fill="' + A(i) + '"/><rect x="84" y="50" width="8" height="38" fill="' + B(i) + '" opacity=".85"/><rect x="62" y="72" width="8" height="16" fill="' + A(i) + '" opacity=".7"/>' +
+      '<ellipse cx="46" cy="91" rx="38" ry="4" fill="' + GOLD_D + '"/>' },
     { key: 'Cairo', label: 'Pyramids, Cairo', svg: (i) => grad(i) +
       '<polygon points="42,22 8,92 42,92" fill="' + A(i) + '"/><polygon points="42,22 76,92 42,92" fill="' + B(i) + '"/>' +
       '<polygon points="76,56 60,92 76,92" fill="' + A(i) + '" opacity=".8"/><polygon points="76,56 94,92 76,92" fill="' + B(i) + '" opacity=".8"/>' },
