@@ -11,8 +11,8 @@
   const UI = {
     en: {
       kick: 'SAMPLE TRIPS', title: 'Curated trips, priced in Pi', sub: 'Demo packages for illustration. These are demo prices in Pi, scaled down for the demo. Nothing here is a real booking.',
-      demo: 'DEMO SAMPLE', perPerson: 'per person', nights: 'nights', night: 'night', total: 'Total for', guest: 'guest', guests: 'guests',
-      reserve: 'Reserve with Pi', depositNote: 'Demo deposit: 0.1 Pi. Payments are not live yet, so nothing is charged. Prices are demo prices for illustration only and nothing is booked.',
+      demo: 'DEMO SAMPLE', perPerson: 'sample, per person', nights: 'nights', night: 'night', total: 'Sample total for', guest: 'guest', guests: 'guests',
+      reserve: 'Reserve with Pi', depositNote: 'Payments use Test-Pi on the Pi Testnet only. No real Pi or money moves. Prices are demo prices for illustration only and nothing is booked.',
       results: 'results for', all: 'Showing all samples in this category', none: 'No sample matches that search. Try one of these:', clear: 'Clear',
       fromLabel: 'From', stay: 'Flight + stay', flight: 'Flight', cruise: 'Cruise', experience: 'Experience', transfer: 'Transfer',
       paid: 'Demo deposit received. Payment ID', piNeeded: 'To connect your Pi account or pay, open SARA VIA in Pi Browser. Outside Pi these actions cannot run.',
@@ -294,7 +294,7 @@
   const BK = {
     en: {
       steps: ['Trip', 'Details', 'Price', 'Confirm'], title: 'Reserve (demo)', close: 'Close', back: 'Back', next: 'Continue', cancel: 'Cancel',
-      demoBanner: 'Demo only. Payments are not live yet and nothing is charged. This is not a real booking and nothing is reserved with any provider.',
+      demoBanner: 'Demo only. Payments use Test-Pi on the Pi Testnet only. No real Pi or money moves. This is not a real booking and nothing is reserved with any provider.',
       summary: 'Trip summary', guestsL: 'Guests', dateL: 'Preferred start date', dateHelp: 'Pick a date from today up to two years ahead.', nightsL: 'Nights',
       eGuests: 'Choose between 1 and 6 guests.', eDate: 'Choose a valid date from today up to two years ahead.', eAck: 'Please tick the box to continue.',
       priceT: 'Price breakdown (Pi, demo)', perPerson: 'Demo price per person', subtotal: 'Demo trip total', deposit: 'Demo deposit charged now', rest: 'Nothing else is charged. No real payment is ever due in this demo.',
