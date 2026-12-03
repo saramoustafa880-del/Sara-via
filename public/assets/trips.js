@@ -20,7 +20,7 @@
       sending: 'Waiting for Pi...', contactKick: 'CONTACT', contactTitle: 'Talk to the SARA VIA team',
       contactBody: 'Questions about a trip, a partnership or this demo? Ask the concierge any time. It answers instantly and can summarise your plan for the team.',
       contactAsk: 'Ask the concierge', contactPartner: 'Apply as a partner', contactNote: 'We never ask for wallet seeds, passwords or API keys.',
-      more: 'Browse all trips', popular: 'Popular destinations', free: 'Search by city name, for example Istanbul, Paris or Maldives.'
+      more: 'Browse all trips', points: 'Demo points', pointsNote: 'Earn demo points with each reservation. Points are non-transferable, saved on this device only and have no value.', earned: 'points added', popular: 'Popular destinations', free: 'Search by city name, for example Istanbul, Paris or Maldives.'
     },
     ar: {
       kick: 'رحلات نموذجية', title: 'رحلات مختارة بسعر Pi', sub: 'باقات تجريبية للعرض فقط. الأسعار بـ Pi فقط. لا يوجد حجز حقيقي هنا.',
@@ -33,7 +33,7 @@
       sending: 'بانتظار Pi...', contactKick: 'تواصل', contactTitle: 'تحدثي مع فريق SARA VIA',
       contactBody: 'عندك سؤال عن رحلة أو شراكة أو هذا العرض التجريبي؟ اسألي المساعد في أي وقت. يرد فورًا ويقدر يلخّص خطتك للفريق.',
       contactAsk: 'اسألي المساعد', contactPartner: 'قدّمي كشريك', contactNote: 'لا نطلب أبدًا عبارات استرداد المحفظة أو كلمات المرور أو مفاتيح API.',
-      more: 'تصفح كل الرحلات', popular: 'وجهات شائعة', free: 'ابحثي باسم المدينة، مثل إسطنبول أو باريس أو المالديف.'
+      more: 'تصفح كل الرحلات', points: 'نقاط تجريبية', pointsNote: 'اكسبي نقاطًا تجريبية مع كل حجز. النقاط غير قابلة للتحويل وتُحفظ على هذا الجهاز فقط وليس لها أي قيمة.', earned: 'نقطة أُضيفت', popular: 'وجهات شائعة', free: 'ابحثي باسم المدينة، مثل إسطنبول أو باريس أو المالديف.'
     }
   };
 
@@ -148,6 +148,10 @@
       '.svt-reserve:disabled{opacity:.6;cursor:wait}',
       '.svt-note{font:500 12px/1.5 system-ui,sans-serif;color:#8fa3b8}',
       '.svt-msg{font:600 13px/1.5 system-ui,sans-serif;color:#d9bd68;word-break:break-word}',
+      '.svt-points{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:14px auto 0;padding:10px 18px;border-radius:16px;border:1px solid rgba(217,189,104,.4);background:rgba(8,20,36,.8);max-width:460px}',
+      '.svt-points strong{font:700 24px/1.1 system-ui,sans-serif;color:#d9bd68}',
+      '.svt-pt-label{font:700 11px/1 system-ui,sans-serif;letter-spacing:.14em;color:#8fa3b8;text-transform:uppercase}',
+      '.svt-pt-note{font:500 12px/1.5 system-ui,sans-serif;color:#8fa3b8;text-align:center}',
       '.svt-foot{margin:16px 0 0;text-align:center;color:#8fa3b8;font:500 13px/1.5 system-ui,sans-serif}',
       '.svt-contact{padding:56px 20px;text-align:center}',
       '.svt-contact .svt-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0 10px}',
@@ -159,6 +163,20 @@
       '#svPayNotice,#svTripToast{white-space:normal}'
     ].join('');
     document.head.appendChild(st);
+  }
+
+  /* Demo loyalty points: non-transferable, stored on this device only, no value. */
+  const PTS_KEY = 'sara-via-demo-points';
+  const getPoints = () => { try { return Math.max(0, parseInt(localStorage.getItem(PTS_KEY) || '0', 10) || 0); } catch (_) { return 0; } };
+  const earnFor = (nights) => 100 + (nights || 0) * 20;
+  function addPoints(n) { try { localStorage.setItem(PTS_KEY, String(getPoints() + n)); } catch (_) {} paintPoints(); }
+  function paintPoints() {
+    const p = document.getElementById('svPoints');
+    if (!p) return;
+    const t = u();
+    p.querySelector('strong').textContent = getPoints().toLocaleString('en-US');
+    p.querySelector('.svt-pt-label').textContent = t.points;
+    p.querySelector('.svt-pt-note').textContent = t.pointsNote;
   }
 
   let wrap, statusEl, gridEl, chipsEl, headEl, lastView = null;
@@ -189,6 +207,11 @@
     headEl.appendChild(el('span', 'svt-kick', t.kick));
     headEl.appendChild(el('h2', null, t.title));
     headEl.appendChild(el('p', null, t.sub));
+    const pill = el('div', 'svt-points');
+    pill.id = 'svPoints';
+    pill.innerHTML = '<span class="svt-pt-label"></span><strong></strong><small class="svt-pt-note"></small>';
+    headEl.appendChild(pill);
+    paintPoints();
     const foot = document.getElementById('svTripsFoot');
     if (foot) foot.textContent = t.free;
   }
@@ -272,7 +295,7 @@
     try {
       const memo = ('SARA VIA demo deposit: ' + item.title + (nights ? ', ' + nights + ' nights' : '') + ' (Pi Testnet)').slice(0, 120);
       const res = await window.createPiPayment({ amount: DEPOSIT_PI, memo, metadata: { purpose: 'testnet_demo_deposit', packageId: item.id, nights: nights || 0, guests, displayPricePi: totalPi } });
-      if (res && res.success) msg.textContent = t.paid + ': ' + res.paymentId;
+      if (res && res.success) { const pts = earnFor(nights); addPoints(pts); msg.textContent = t.paid + ': ' + res.paymentId + '. +' + pts + ' ' + t.earned + '.'; }
       else msg.textContent = res && res.disabled ? '' : t.failed;
     } catch (e) {
       console.warn('[SARA VIA] reserve:', e && e.message);
@@ -297,6 +320,15 @@
     gridEl.innerHTML = '';
     items.forEach((it) => gridEl.appendChild(cardFor(it, guests)));
     if (scroll !== false) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showFeatured() {
+    const t = u();
+    show(STAYS.slice(0, 8), t.popular, 2, false);
+    const more = el('button', 'svt-chip', t.more + ' (' + ALL.length + ')');
+    more.type = 'button';
+    more.addEventListener('click', () => { show(ALL, t.all, guestsNow(), false); chipsEl.innerHTML = ''; });
+    chipsEl.appendChild(more);
   }
 
   function currentType() {
@@ -484,13 +516,13 @@
     friendlyPiMessages();
     ensureSection();
     renderHead();
-    show(STAYS, u().all, 2, false);
+    showFeatured();
     wireDestinationCards();
     setTimeout(buildContact, 300);
     setTimeout(buildContact, 1500);
     setTimeout(wireDestinationCards, 800);
     new MutationObserver(() => { renderHead(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    window.SaraViaTrips = { catalog: ALL, search: runSearch, open: openDestination };
+    window.SaraViaTrips = { catalog: ALL, search: runSearch, open: openDestination, points: getPoints };
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
