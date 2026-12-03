@@ -10,26 +10,26 @@
 
   const UI = {
     en: {
-      kick: 'SAMPLE TRIPS', title: 'Curated trips, priced in Pi', sub: 'Demo packages for illustration. These are demo prices in Test-Pi, scaled down for the demo. Nothing here is a real booking.',
+      kick: 'SAMPLE TRIPS', title: 'Curated trips, priced in Pi', sub: 'Demo packages for illustration. These are demo prices in Pi, scaled down for the demo. Nothing here is a real booking.',
       demo: 'DEMO SAMPLE', perPerson: 'per person', nights: 'nights', night: 'night', total: 'Total for', guest: 'guest', guests: 'guests',
-      reserve: 'Reserve with Pi', depositNote: 'Testnet demo deposit: 0.1 Test-Pi. Prices are demo prices for illustration only. No real money moves and nothing is booked.',
+      reserve: 'Reserve with Pi', depositNote: 'Demo deposit: 0.1 Pi. Payments are not live yet, so nothing is charged. Prices are demo prices for illustration only and nothing is booked.',
       results: 'results for', all: 'Showing all samples in this category', none: 'No sample matches that search. Try one of these:', clear: 'Clear',
       fromLabel: 'From', stay: 'Flight + stay', flight: 'Flight', cruise: 'Cruise', experience: 'Experience', transfer: 'Transfer',
-      paid: 'Demo deposit received on Pi Testnet. Payment ID', piNeeded: 'To connect your Pi account or pay, open SARA VIA in Pi Browser (or the Pi Sandbox). Outside Pi these actions cannot run.',
-      cancelled: 'Payment cancelled. No Test-Pi was moved.', failed: 'The payment did not complete. Please try again.',
+      paid: 'Demo deposit received. Payment ID', piNeeded: 'To connect your Pi account or pay, open SARA VIA in Pi Browser. Outside Pi these actions cannot run.',
+      cancelled: 'Payment cancelled. No Pi was moved.', failed: 'The payment did not complete. Please try again.',
       sending: 'Waiting for Pi...', contactKick: 'CONTACT', contactTitle: 'Talk to the SARA VIA team',
       contactBody: 'Questions about a trip, a partnership or this demo? Ask the concierge any time. It answers instantly and can summarise your plan for the team.',
       contactAsk: 'Ask the concierge', contactPartner: 'Apply as a partner', contactNote: 'We never ask for wallet seeds, passwords or API keys.',
       more: 'Browse all trips', points: 'Demo points', pointsNote: 'Earn demo points with each reservation. Points are non-transferable, saved on this device only and have no value.', earned: 'points added', popular: 'Popular destinations', free: 'Search by city name, for example Istanbul, Paris or Maldives.'
     },
     ar: {
-      kick: 'رحلات نموذجية', title: 'رحلات مختارة بسعر Pi', sub: 'باقات تجريبية للعرض فقط. هذه أسعار تجريبية بعملة Test-Pi مخفّضة للعرض. لا يوجد حجز حقيقي هنا.',
+      kick: 'رحلات نموذجية', title: 'رحلات مختارة بسعر Pi', sub: 'باقات تجريبية للعرض فقط. هذه أسعار تجريبية بعملة Pi مخفّضة للعرض. لا يوجد حجز حقيقي هنا.',
       demo: 'نموذج تجريبي', perPerson: 'للشخص', nights: 'ليالي', night: 'ليلة', total: 'الإجمالي لـ', guest: 'ضيف', guests: 'ضيوف',
-      reserve: 'احجز بـ Pi', depositNote: 'عربون تجريبي على شبكة Testnet: 0.1 Test-Pi. الأسعار تجريبية للعرض فقط. لا تتحرك أموال حقيقية ولا يتم حجز أي شيء.',
+      reserve: 'احجز بـ Pi', depositNote: 'عربون تجريبي: 0.1 Pi. الدفع غير مفعّل بعد فلا يُخصم أي مبلغ. الأسعار تجريبية للعرض فقط ولا يتم حجز أي شيء.',
       results: 'نتائج عن', all: 'عرض كل النماذج في هذه الفئة', none: 'لا يوجد نموذج مطابق لبحثك. جرّبي واحدًا من هذه:', clear: 'مسح',
       fromLabel: 'من', stay: 'طيران + إقامة', flight: 'طيران', cruise: 'رحلة بحرية', experience: 'تجربة', transfer: 'انتقال',
-      paid: 'تم استلام العربون التجريبي على Pi Testnet. رقم الدفع', piNeeded: 'لربط حساب Pi أو الدفع افتحي SARA VIA داخل متصفح Pi (أو Pi Sandbox). خارج Pi لا تعمل هذه الأزرار.',
-      cancelled: 'تم إلغاء الدفع. لم تتحرك أي عملات Test-Pi.', failed: 'لم تكتمل عملية الدفع. حاولي مرة أخرى.',
+      paid: 'تم استلام العربون التجريبي. رقم الدفع', piNeeded: 'لربط حساب Pi أو الدفع افتحي SARA VIA داخل متصفح Pi. خارج Pi لا تعمل هذه الأزرار.',
+      cancelled: 'تم إلغاء الدفع. لم تتحرك أي عملات Pi.', failed: 'لم تكتمل عملية الدفع. حاولي مرة أخرى.',
       sending: 'بانتظار Pi...', contactKick: 'تواصل', contactTitle: 'تحدثي مع فريق SARA VIA',
       contactBody: 'عندك سؤال عن رحلة أو شراكة أو هذا العرض التجريبي؟ اسألي المساعد في أي وقت. يرد فورًا ويقدر يلخّص خطتك للفريق.',
       contactAsk: 'اسألي المساعد', contactPartner: 'قدّمي كشريك', contactNote: 'لا نطلب أبدًا عبارات استرداد المحفظة أو كلمات المرور أو مفاتيح API.',
@@ -294,28 +294,28 @@
   const BK = {
     en: {
       steps: ['Trip', 'Details', 'Price', 'Confirm'], title: 'Reserve (demo)', close: 'Close', back: 'Back', next: 'Continue', cancel: 'Cancel',
-      demoBanner: 'Demo only. The deposit is Test-Pi, which has no monetary value. This is not a real booking and nothing is reserved with any provider.',
+      demoBanner: 'Demo only. Payments are not live yet and nothing is charged. This is not a real booking and nothing is reserved with any provider.',
       summary: 'Trip summary', guestsL: 'Guests', dateL: 'Preferred start date', dateHelp: 'Pick a date from today up to two years ahead.', nightsL: 'Nights',
       eGuests: 'Choose between 1 and 6 guests.', eDate: 'Choose a valid date from today up to two years ahead.', eAck: 'Please tick the box to continue.',
-      priceT: 'Price breakdown (Test-Pi)', perPerson: 'Demo price per person', subtotal: 'Demo trip total', deposit: 'Demo deposit charged now', rest: 'Nothing else is charged. No real payment is ever due in this demo.',
-      ack: 'I understand this is a demo: Test-Pi has no monetary value and no real booking is made.', policy: 'Booking and Refund Policy', safety: 'Safety note',
-      pay: 'Pay 0.1 Test-Pi deposit', processing: 'Waiting for Pi to confirm. Please do not close this window.',
+      priceT: 'Price breakdown (Pi, demo)', perPerson: 'Demo price per person', subtotal: 'Demo trip total', deposit: 'Demo deposit charged now', rest: 'Nothing else is charged. No real payment is ever due in this demo.',
+      ack: 'I understand this is a demo: payments are not live, nothing is charged and no real booking is made.', policy: 'Booking and Refund Policy', safety: 'Safety note',
+      pay: 'Pay 0.1 Pi deposit (demo)', processing: 'Waiting for Pi to confirm. Please do not close this window.',
       okT: 'Demo reservation recorded', ref: 'Reference number', refNote: 'Keep this number if you want to talk about this demo reservation. It is stored only on this device.', earned: 'demo points earned', done: 'Done', pid: 'Pi payment ID',
       errT: 'Payment did not complete', tryAgain: 'Try again', cancelledT: 'Payment cancelled', cancelledB: 'You cancelled. Nothing was charged and no reservation was recorded.',
-      needPi: 'To pay, open SARA VIA in Pi Browser (or the Pi Sandbox). Nothing was charged.', failed: 'Something went wrong and nothing was recorded. Nothing was charged on our side. Please try again in a moment.',
+      needPi: 'To pay, open SARA VIA in Pi Browser. Nothing was charged.', failed: 'Something went wrong and nothing was recorded. Nothing was charged on our side. Please try again in a moment.',
       wait: 'Too many attempts in a short time. Please wait a little and try again.', busy: 'A payment is already in progress.', from: 'From', date: 'Date', nights: 'nights', guests: 'guests', guest: 'guest'
     },
     ar: {
       steps: ['الرحلة', 'التفاصيل', 'السعر', 'التأكيد'], title: 'احجز (تجريبي)', close: 'إغلاق', back: 'رجوع', next: 'متابعة', cancel: 'إلغاء',
-      demoBanner: 'تجربة فقط. العربون بعملة Test-Pi وليس لها قيمة مالية. هذا ليس حجزاً حقيقياً ولا يوجد أي حجز لدى أي مزود.',
+      demoBanner: 'تجربة فقط. الدفع غير مفعّل بعد ولا يُخصم أي مبلغ. هذا ليس حجزاً حقيقياً ولا يوجد أي حجز لدى أي مزود.',
       summary: 'ملخص الرحلة', guestsL: 'عدد الضيوف', dateL: 'تاريخ البدء المفضل', dateHelp: 'اختاري تاريخاً من اليوم حتى سنتين قادمتين.', nightsL: 'الليالي',
       eGuests: 'اختاري من 1 إلى 6 ضيوف.', eDate: 'اختاري تاريخاً صحيحاً من اليوم حتى سنتين قادمتين.', eAck: 'من فضلك فعّلي المربع للمتابعة.',
-      priceT: 'تفاصيل السعر (Test-Pi)', perPerson: 'السعر التجريبي للشخص', subtotal: 'إجمالي الرحلة التجريبي', deposit: 'العربون التجريبي المدفوع الآن', rest: 'لا يُخصم أي مبلغ آخر. لا يوجد دفع حقيقي مستحق في هذه التجربة.',
-      ack: 'أفهم أن هذه تجربة: Test-Pi ليس لها قيمة مالية ولا يتم أي حجز حقيقي.', policy: 'سياسة الحجز والاسترداد', safety: 'ملاحظة الأمان',
-      pay: 'ادفع عربون 0.1 Test-Pi', processing: 'في انتظار تأكيد Pi. من فضلك لا تغلقي هذه النافذة.',
+      priceT: 'تفاصيل السعر (Pi تجريبي)', perPerson: 'السعر التجريبي للشخص', subtotal: 'إجمالي الرحلة التجريبي', deposit: 'العربون التجريبي المدفوع الآن', rest: 'لا يُخصم أي مبلغ آخر. لا يوجد دفع حقيقي مستحق في هذه التجربة.',
+      ack: 'أفهم أن هذه تجربة: الدفع غير مفعّل ولا يُخصم أي مبلغ ولا يتم أي حجز حقيقي.', policy: 'سياسة الحجز والاسترداد', safety: 'ملاحظة الأمان',
+      pay: 'ادفع عربون 0.1 Pi (تجريبي)', processing: 'في انتظار تأكيد Pi. من فضلك لا تغلقي هذه النافذة.',
       okT: 'تم تسجيل حجز تجريبي', ref: 'الرقم المرجعي', refNote: 'احتفظي بهذا الرقم إن أردت الحديث عن هذا الحجز التجريبي. يُحفظ على هذا الجهاز فقط.', earned: 'نقطة تجريبية مكتسبة', done: 'تم', pid: 'معرّف دفع Pi',
       errT: 'لم تكتمل عملية الدفع', tryAgain: 'حاولي مرة أخرى', cancelledT: 'تم إلغاء الدفع', cancelledB: 'لقد ألغيتِ العملية. لم يُخصم شيء ولم يُسجَّل أي حجز.',
-      needPi: 'للدفع افتحي SARA VIA في Pi Browser (أو Pi Sandbox). لم يُخصم شيء.', failed: 'حدث خطأ ولم يُسجَّل شيء. لم يُخصم أي مبلغ من جهتنا. حاولي مرة أخرى بعد قليل.',
+      needPi: 'للدفع افتحي SARA VIA في Pi Browser. لم يُخصم شيء.', failed: 'حدث خطأ ولم يُسجَّل شيء. لم يُخصم أي مبلغ من جهتنا. حاولي مرة أخرى بعد قليل.',
       wait: 'محاولات كثيرة في وقت قصير. انتظري قليلاً ثم حاولي مرة أخرى.', busy: 'هناك عملية دفع قيد التنفيذ.', from: 'من', date: 'التاريخ', nights: 'ليالٍ', guests: 'ضيوف', guest: 'ضيف'
     }
   };
@@ -444,7 +444,7 @@
       inFlight = true; head(t.title, 4);
       const p = el('p', 'svb-proc', t.processing); p.setAttribute('role', 'status'); box.appendChild(p);
       try {
-        const memo = ('SARA VIA demo deposit: ' + item.title + (nights ? ', ' + nights + ' nights' : '') + ' (Pi Testnet)').slice(0, 120);
+        const memo = ('SARA VIA demo deposit: ' + item.title + (nights ? ', ' + nights + ' nights' : '') + ' (demo)').slice(0, 120);
         const res = await window.createPiPayment({ amount: DEPOSIT_PI, memo, metadata: { purpose: 'testnet_demo_deposit', packageId: item.id, nights: nights || 0, guests: S.guests, startDate: S.date, displayPricePi: total() } });
         inFlight = false;
         if (res && res.success) return ok(res);
