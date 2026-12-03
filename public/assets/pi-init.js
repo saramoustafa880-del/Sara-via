@@ -41,7 +41,7 @@
 
 
   /* Payments gate: createPiPayment is replaced by a notice. Set PAYMENTS_LIVE to true only after the Mainnet payments wallet is approved. */
-  var PAYMENTS_LIVE = isPiSandbox(); /* Testnet only: Pi Sandbox frame or the testnet branch host. The Mainnet host stays locked. */
+  var PAYMENTS_LIVE = isPiSandbox() || window.location.hostname === 'testnet--saravia2.netlify.app'; /* Testnet only: Pi Sandbox frame or the testnet branch host. The Mainnet host stays locked. */
   var NOTICE = {en: "Payments are not live yet.", ar: "المدفوعات غير مفعّلة بعد.", tr: "Ödemeler henüz aktif değil.", es: "Los pagos aún no están activos.", de: "Zahlungen sind noch nicht aktiv.", hi: "भुगतान अभी सक्रिय नहीं हैं.", zh: "支付尚未开通.", ja: "支払いはまだ利用できません.", fr: "Les paiements ne sont pas encore actifs.", pt: "Pagamentos ainda não estão ativos.", ru: "Платежи пока не активны.", it: "I pagamenti non sono ancora attivi.", id: "Pembayaran belum aktif.", ur: "ادائیگیاں ابھی فعال نہیں.", bn: "পেমেন্ট এখনও চালু হয়নি.", fa: "پرداخت‌ها هنوز فعال نیستند.", ko: "결제는 아직 활성화되지 않았습니다.", vi: "Thanh toán chưa hoạt động.", nl: "Betalingen zijn nog niet actief.", pl: "Płatności nie są jeszcze aktywne."};
   function notify() {
     var l = (document.documentElement.lang || 'en').split('-')[0];
