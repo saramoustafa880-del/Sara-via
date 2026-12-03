@@ -290,21 +290,243 @@
     return t.failed;
   }
 
-  async function reserve(item, nights, guests, totalPi, btn, msg) {
-    const t = u();
-    if (typeof window.createPiPayment !== 'function' || typeof window.Pi === 'undefined') { msg.textContent = t.piNeeded; return; }
-    btn.disabled = true;
-    msg.textContent = t.sending;
-    try {
-      const memo = ('SARA VIA demo deposit: ' + item.title + (nights ? ', ' + nights + ' nights' : '') + ' (Pi Testnet)').slice(0, 120);
-      const res = await window.createPiPayment({ amount: DEPOSIT_PI, memo, metadata: { purpose: 'testnet_demo_deposit', packageId: item.id, nights: nights || 0, guests, displayPricePi: totalPi } });
-      if (res && res.success) { const pts = earnFor(nights); addPoints(pts); msg.textContent = t.paid + ': ' + res.paymentId + '. +' + pts + ' ' + t.earned + '.'; }
-      else msg.textContent = res && res.disabled ? '' : t.failed;
-    } catch (e) {
-      console.warn('[SARA VIA] reserve:', e && e.message);
-      msg.textContent = friendly(e);
-    } finally { btn.disabled = false; }
+  /* ---------- Booking flow (demo): stepper modal, validation, local rate limit ---------- */
+  const BK = {
+    en: {
+      steps: ['Trip', 'Details', 'Price', 'Confirm'], title: 'Reserve (demo)', close: 'Close', back: 'Back', next: 'Continue', cancel: 'Cancel',
+      demoBanner: 'Demo only. The deposit is Test-Pi, which has no monetary value. This is not a real booking and nothing is reserved with any provider.',
+      summary: 'Trip summary', guestsL: 'Guests', dateL: 'Preferred start date', dateHelp: 'Pick a date from today up to two years ahead.', nightsL: 'Nights',
+      eGuests: 'Choose between 1 and 6 guests.', eDate: 'Choose a valid date from today up to two years ahead.', eAck: 'Please tick the box to continue.',
+      priceT: 'Price breakdown (Test-Pi)', perPerson: 'Demo price per person', subtotal: 'Demo trip total', deposit: 'Demo deposit charged now', rest: 'Nothing else is charged. No real payment is ever due in this demo.',
+      ack: 'I understand this is a demo: Test-Pi has no monetary value and no real booking is made.', policy: 'Booking and Refund Policy', safety: 'Safety note',
+      pay: 'Pay 0.1 Test-Pi deposit', processing: 'Waiting for Pi to confirm. Please do not close this window.',
+      okT: 'Demo reservation recorded', ref: 'Reference number', refNote: 'Keep this number if you want to talk about this demo reservation. It is stored only on this device.', earned: 'demo points earned', done: 'Done', pid: 'Pi payment ID',
+      errT: 'Payment did not complete', tryAgain: 'Try again', cancelledT: 'Payment cancelled', cancelledB: 'You cancelled. Nothing was charged and no reservation was recorded.',
+      needPi: 'To pay, open SARA VIA in Pi Browser (or the Pi Sandbox). Nothing was charged.', failed: 'Something went wrong and nothing was recorded. Nothing was charged on our side. Please try again in a moment.',
+      wait: 'Too many attempts in a short time. Please wait a little and try again.', busy: 'A payment is already in progress.', from: 'From', date: 'Date', nights: 'nights', guests: 'guests', guest: 'guest'
+    },
+    ar: {
+      steps: ['الرحلة', 'التفاصيل', 'السعر', 'التأكيد'], title: 'احجز (تجريبي)', close: 'إغلاق', back: 'رجوع', next: 'متابعة', cancel: 'إلغاء',
+      demoBanner: 'تجربة فقط. العربون بعملة Test-Pi وليس لها قيمة مالية. هذا ليس حجزاً حقيقياً ولا يوجد أي حجز لدى أي مزود.',
+      summary: 'ملخص الرحلة', guestsL: 'عدد الضيوف', dateL: 'تاريخ البدء المفضل', dateHelp: 'اختاري تاريخاً من اليوم حتى سنتين قادمتين.', nightsL: 'الليالي',
+      eGuests: 'اختاري من 1 إلى 6 ضيوف.', eDate: 'اختاري تاريخاً صحيحاً من اليوم حتى سنتين قادمتين.', eAck: 'من فضلك فعّلي المربع للمتابعة.',
+      priceT: 'تفاصيل السعر (Test-Pi)', perPerson: 'السعر التجريبي للشخص', subtotal: 'إجمالي الرحلة التجريبي', deposit: 'العربون التجريبي المدفوع الآن', rest: 'لا يُخصم أي مبلغ آخر. لا يوجد دفع حقيقي مستحق في هذه التجربة.',
+      ack: 'أفهم أن هذه تجربة: Test-Pi ليس لها قيمة مالية ولا يتم أي حجز حقيقي.', policy: 'سياسة الحجز والاسترداد', safety: 'ملاحظة الأمان',
+      pay: 'ادفع عربون 0.1 Test-Pi', processing: 'في انتظار تأكيد Pi. من فضلك لا تغلقي هذه النافذة.',
+      okT: 'تم تسجيل حجز تجريبي', ref: 'الرقم المرجعي', refNote: 'احتفظي بهذا الرقم إن أردت الحديث عن هذا الحجز التجريبي. يُحفظ على هذا الجهاز فقط.', earned: 'نقطة تجريبية مكتسبة', done: 'تم', pid: 'معرّف دفع Pi',
+      errT: 'لم تكتمل عملية الدفع', tryAgain: 'حاولي مرة أخرى', cancelledT: 'تم إلغاء الدفع', cancelledB: 'لقد ألغيتِ العملية. لم يُخصم شيء ولم يُسجَّل أي حجز.',
+      needPi: 'للدفع افتحي SARA VIA في Pi Browser (أو Pi Sandbox). لم يُخصم شيء.', failed: 'حدث خطأ ولم يُسجَّل شيء. لم يُخصم أي مبلغ من جهتنا. حاولي مرة أخرى بعد قليل.',
+      wait: 'محاولات كثيرة في وقت قصير. انتظري قليلاً ثم حاولي مرة أخرى.', busy: 'هناك عملية دفع قيد التنفيذ.', from: 'من', date: 'التاريخ', nights: 'ليالٍ', guests: 'ضيوف', guest: 'ضيف'
+    }
+  };
+  const bk = () => { const l = (document.documentElement.lang || 'en').slice(0, 2); return BK[l] || BK.en; };
+  const BOOK_KEY = 'sara-via-demo-bookings';
+  let inFlight = false;
+  const stamps = [];
+  function rateOk() {
+    const now = Date.now();
+    while (stamps.length && now - stamps[0] > 60000) stamps.shift();
+    if (stamps.length >= 6) return false;
+    stamps.push(now);
+    return true;
   }
+  function refNo() {
+    const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    const a = new Uint32Array(6);
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    let s = '';
+    for (let i = 0; i < 6; i++) s += abc[a[i] % abc.length];
+    return 'SV-' + s;
+  }
+  function saveBooking(rec) {
+    try { const list = JSON.parse(localStorage.getItem(BOOK_KEY) || '[]'); list.unshift(rec); localStorage.setItem(BOOK_KEY, JSON.stringify(list.slice(0, 20))); } catch (_) {}
+  }
+  const isoDay = (d) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 10); };
+
+  function openBooking(item, nights, guests, totalPi, trigger) {
+    if (document.getElementById('svBk')) return;
+    const t = bk();
+    if (!rateOk()) { const m = trigger && trigger.parentNode && trigger.parentNode.querySelector('.svt-msg'); if (m) m.textContent = t.wait; return; }
+    const per = Math.round((totalPi / Math.max(1, guests)) * 100) / 100;
+    const S = { step: 1, guests: Math.min(6, Math.max(1, guests || 2)), date: '', ack: false };
+    const today = new Date(); const max = new Date(); max.setFullYear(max.getFullYear() + 2);
+    const ov = el('div', 'svb-ov'); ov.id = 'svBk';
+    const box = el('div', 'svb-box'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'svBkT');
+    ov.appendChild(box);
+    const prevFocus = document.activeElement;
+    const close = () => { if (inFlight) return; document.removeEventListener('keydown', onKey, true); ov.remove(); document.body.style.overflow = ''; if (prevFocus && prevFocus.focus) prevFocus.focus(); };
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+      if (e.key === 'Tab') {
+        const f = box.querySelectorAll('button:not([disabled]),input,select,a[href]');
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    ov.addEventListener('mousedown', (e) => { if (e.target === ov) close(); });
+    document.addEventListener('keydown', onKey, true);
+    document.body.style.overflow = 'hidden';
+
+    const total = () => Math.round(per * S.guests * 100) / 100;
+    function head(titleText, stepIdx) {
+      box.textContent = '';
+      const h = el('div', 'svb-h');
+      const ti = el('h3', null, titleText); ti.id = 'svBkT'; h.appendChild(ti);
+      const x = el('button', 'svb-x', '×'); x.type = 'button'; x.setAttribute('aria-label', t.close); x.addEventListener('click', close); h.appendChild(x);
+      box.appendChild(h);
+      if (stepIdx) {
+        const ol = el('ol', 'svb-steps');
+        t.steps.forEach((s, i) => { const li = el('li', i + 1 === stepIdx ? 'on' : (i + 1 < stepIdx ? 'done' : ''), (i + 1) + '. ' + s); if (i + 1 === stepIdx) li.setAttribute('aria-current', 'step'); ol.appendChild(li); });
+        box.appendChild(ol);
+      }
+      box.appendChild(el('div', 'svb-demo', t.demoBanner));
+    }
+    function row(k, v, cls) { const r = el('div', 'svb-r' + (cls ? ' ' + cls : '')); r.appendChild(el('span', null, k)); r.appendChild(el('b', null, v)); return r; }
+    function btns(list) { const d = el('div', 'svb-b'); list.forEach((b) => { const x = el('button', 'svb-btn' + (b.primary ? ' p' : ''), b.text); x.type = 'button'; if (b.id) x.id = b.id; x.addEventListener('click', b.fn); d.appendChild(x); }); box.appendChild(d); return d; }
+    function links() {
+      const p = el('p', 'svb-links');
+      [['/booking-policy.html', t.policy], ['/safety.html', t.safety]].forEach((a, i) => { if (i) p.appendChild(document.createTextNode(' · ')); const l = el('a', null, a[1]); l.href = a[0]; l.target = '_blank'; l.rel = 'noopener'; p.appendChild(l); });
+      box.appendChild(p);
+    }
+    function focusFirst() { const f = box.querySelector('input,select,.svb-btn.p,.svb-btn'); if (f) f.focus(); }
+
+    function s1() {
+      S.step = 1; head(t.title, 1);
+      box.appendChild(el('h4', null, t.summary));
+      box.appendChild(el('p', 'svb-big', item.title));
+      const place = item.type === 'flight' ? t.from + ' ' + item.from + ' (' + item.fromIata + ')' : item.city + (item.country && item.country !== item.city ? ', ' + item.country : '');
+      box.appendChild(el('p', 'svb-sub', place));
+      if (nights) box.appendChild(row(t.nightsL, String(nights)));
+      box.appendChild(el('p', 'svb-sub', item.blurb));
+      btns([{ text: t.cancel, fn: close }, { text: t.next, primary: true, fn: s2 }]); focusFirst();
+    }
+    function s2() {
+      S.step = 2; head(t.title, 2);
+      const g = el('div', 'svb-f'); const gl = el('label', null, t.guestsL); gl.setAttribute('for', 'svBkG');
+      const sel = el('select'); sel.id = 'svBkG';
+      for (let i = 1; i <= 6; i++) { const o = el('option', null, String(i)); o.value = String(i); if (i === S.guests) o.selected = true; sel.appendChild(o); }
+      g.appendChild(gl); g.appendChild(sel); box.appendChild(g);
+      const ge = el('div', 'svb-e'); ge.setAttribute('role', 'alert'); box.appendChild(ge);
+      const d = el('div', 'svb-f'); const dl = el('label', null, t.dateL); dl.setAttribute('for', 'svBkD');
+      const inp = el('input'); inp.type = 'date'; inp.id = 'svBkD'; inp.min = isoDay(today); inp.max = isoDay(max); inp.value = S.date; inp.required = true;
+      d.appendChild(dl); d.appendChild(inp); d.appendChild(el('small', null, t.dateHelp)); box.appendChild(d);
+      const de = el('div', 'svb-e'); de.setAttribute('role', 'alert'); box.appendChild(de);
+      btns([{ text: t.back, fn: s1 }, { text: t.next, primary: true, fn: () => {
+        ge.textContent = ''; de.textContent = '';
+        const gn = Number(sel.value); let ok = true;
+        if (!(gn >= 1 && gn <= 6 && Number.isInteger(gn))) { ge.textContent = t.eGuests; ok = false; }
+        const v = inp.value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v < isoDay(today) || v > isoDay(max) || isNaN(new Date(v + 'T00:00:00').getTime())) { de.textContent = t.eDate; ok = false; }
+        if (!ok) return;
+        S.guests = gn; S.date = v; s3();
+      } }]); focusFirst();
+    }
+    function s3() {
+      S.step = 3; head(t.title, 3);
+      box.appendChild(el('h4', null, t.priceT));
+      box.appendChild(row(t.perPerson, fmt(per)));
+      box.appendChild(row(t.guestsL, String(S.guests)));
+      box.appendChild(row(t.dateL, S.date));
+      box.appendChild(row(t.subtotal, fmt(total())));
+      box.appendChild(row(t.deposit, fmt(DEPOSIT_PI), 'hl'));
+      box.appendChild(el('p', 'svb-sub', t.rest));
+      const lab = el('label', 'svb-ack'); const cb = el('input'); cb.type = 'checkbox'; cb.checked = S.ack; lab.appendChild(cb); lab.appendChild(document.createTextNode(' ' + t.ack)); box.appendChild(lab);
+      const er = el('div', 'svb-e'); er.setAttribute('role', 'alert'); box.appendChild(er);
+      links();
+      btns([{ text: t.back, fn: () => { S.ack = cb.checked; s2(); } }, { text: t.pay, primary: true, id: 'svBkPay', fn: () => { if (!cb.checked) { er.textContent = t.eAck; cb.focus(); return; } S.ack = true; pay(); } }]);
+      cb.focus();
+    }
+    async function pay() {
+      if (inFlight) return;
+      if (typeof window.createPiPayment !== 'function' || typeof window.Pi === 'undefined') return fail(t.needPi);
+      inFlight = true; head(t.title, 4);
+      const p = el('p', 'svb-proc', t.processing); p.setAttribute('role', 'status'); box.appendChild(p);
+      try {
+        const memo = ('SARA VIA demo deposit: ' + item.title + (nights ? ', ' + nights + ' nights' : '') + ' (Pi Testnet)').slice(0, 120);
+        const res = await window.createPiPayment({ amount: DEPOSIT_PI, memo, metadata: { purpose: 'testnet_demo_deposit', packageId: item.id, nights: nights || 0, guests: S.guests, startDate: S.date, displayPricePi: total() } });
+        inFlight = false;
+        if (res && res.success) return ok(res);
+        if (res && res.disabled) return fail(t.needPi);
+        fail(t.failed);
+      } catch (e) {
+        inFlight = false;
+        console.warn('[SARA VIA] booking:', e && e.message);
+        const m = String((e && e.message) || e || '');
+        if (/cancel/i.test(m)) return cancelled();
+        if (/sdk|unavailable|authenticat|pi browser|did not respond|permission/i.test(m)) return fail(t.needPi);
+        fail(t.failed);
+      }
+    }
+    function ok(res) {
+      const ref = refNo(); const pts = earnFor(nights); addPoints(pts);
+      saveBooking({ ref, item: item.id, title: item.title, guests: S.guests, date: S.date, nights: nights || 0, paymentId: String(res.paymentId || ''), at: new Date().toISOString(), demo: true });
+      head(t.okT, 4); box.classList.add('ok');
+      box.appendChild(el('div', 'svb-ref', ref));
+      box.appendChild(el('p', 'svb-sub', t.ref));
+      box.appendChild(row(t.summary, item.title));
+      box.appendChild(row(t.guestsL, String(S.guests)));
+      box.appendChild(row(t.dateL, S.date));
+      box.appendChild(row(t.deposit, fmt(DEPOSIT_PI)));
+      if (res.paymentId) box.appendChild(row(t.pid, String(res.paymentId).slice(0, 24)));
+      box.appendChild(el('p', 'svb-sub', '+' + pts + ' ' + t.earned));
+      box.appendChild(el('p', 'svb-sub', t.refNote));
+      links(); btns([{ text: t.done, primary: true, fn: close }]); focusFirst();
+    }
+    function cancelled() { head(t.cancelledT, 0); box.appendChild(el('p', null, t.cancelledB)); btns([{ text: t.close, fn: close }, { text: t.tryAgain, primary: true, fn: s3 }]); focusFirst(); }
+    function fail(msg) { head(t.errT, 0); const p = el('p', 'svb-err', msg); p.setAttribute('role', 'alert'); box.appendChild(p); btns([{ text: t.close, fn: close }, { text: t.tryAgain, primary: true, fn: s3 }]); focusFirst(); }
+
+    document.body.appendChild(ov);
+    s1();
+  }
+
+  function addBookingStyle() {
+    if (document.getElementById('svBkStyle')) return;
+    const s = document.createElement('style'); s.id = 'svBkStyle';
+    s.textContent = [
+      '.svb-ov{position:fixed;inset:0;z-index:100000;background:rgba(3,8,16,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}',
+      '.svb-box{width:100%;max-width:520px;max-height:94vh;overflow:auto;background:linear-gradient(180deg,#0e2036,#08131f);border:1px solid rgba(217,189,104,.35);border-radius:20px;padding:22px 22px 18px;color:#edf2f7;font:400 15px/1.55 "DM Sans",system-ui,sans-serif;box-shadow:0 30px 80px rgba(0,0,0,.6)}',
+      '.svb-h{display:flex;justify-content:space-between;align-items:center;gap:10px}',
+      '.svb-h h3{font:400 26px/1.15 "Instrument Serif",Georgia,serif;margin:0}',
+      '.svb-x{min-width:44px;min-height:44px;border:0;background:transparent;color:#aab7c8;font-size:28px;cursor:pointer;border-radius:12px}',
+      '.svb-x:hover{color:#fff;background:rgba(255,255,255,.08)}',
+      '.svb-steps{list-style:none;display:flex;gap:6px;margin:12px 0;padding:0;font-size:12px}',
+      '.svb-steps li{flex:1;text-align:center;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.05);color:#718096}',
+      '.svb-steps li.on{background:rgba(217,189,104,.2);color:#e7cf86;font-weight:700}.svb-steps li.done{color:#aab7c8}',
+      '.svb-demo{border:1px solid rgba(217,189,104,.35);background:rgba(217,189,104,.07);color:#cdd6e2;border-radius:12px;padding:10px 12px;font-size:13px;margin:8px 0 14px}',
+      '.svb-box h4{margin:6px 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#d9bd68}',
+      '.svb-big{font-size:20px;font-weight:700;margin:0 0 2px}.svb-sub{color:#aab7c8;font-size:14px;margin:6px 0}',
+      '.svb-r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}.svb-r span{color:#aab7c8}.svb-r b{text-align:end}',
+      '.svb-r.hl{color:#e7cf86;border-bottom:0}.svb-r.hl span{color:#e7cf86}',
+      '.svb-f{display:flex;flex-direction:column;gap:6px;margin:10px 0 2px}.svb-f label{font-weight:700;font-size:14px}.svb-f small{color:#718096}',
+      '.svb-f input,.svb-f select{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#0a1626;color:#fff;padding:0 12px;font:inherit;color-scheme:dark}',
+      '.svb-e{color:#ff9d9d;font-size:13px;min-height:0}.svb-err{color:#ffb4b4}',
+      '.svb-ack{display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px;font-size:14px;color:#cdd6e2}.svb-ack input{margin-top:4px;width:20px;height:20px;flex:none}',
+      '.svb-links{font-size:13px;margin:8px 0 0}.svb-links a{color:#d9bd68}',
+      '.svb-b{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}',
+      '.svb-btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#edf2f7;font:700 15px "DM Sans",system-ui,sans-serif;cursor:pointer}',
+      '.svb-btn.p{border:0;background:linear-gradient(135deg,#e7cf86,#c9a645);color:#05101d}',
+      '.svb-btn:focus-visible,.svb-x:focus-visible,.svb-f input:focus-visible,.svb-f select:focus-visible{outline:2px solid #e7cf86;outline-offset:2px}',
+      '.svb-ref{font:700 30px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#e7cf86;text-align:center;margin:10px 0 0}',
+      '.svb-proc{text-align:center;padding:26px 0;color:#cdd6e2}',
+      '@media(max-width:480px){.svb-box{padding:18px 16px 14px}.svb-b .svb-btn{flex:1}.svb-steps{font-size:11px}}'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+
+  function footerLinks() {
+    if (document.getElementById('svPolicyLinks')) return;
+    const f = document.querySelector('footer'); if (!f) return;
+    const d = el('div'); d.id = 'svPolicyLinks'; d.style.cssText = 'padding:14px 20px;text-align:center;font-size:14px;color:#aab7c8';
+    [['/booking-policy.html', 'Booking and Refund Policy'], ['/safety.html', 'Safety and scam awareness'], ['/terms', 'Terms'], ['/privacy', 'Privacy']].forEach((a, i) => {
+      if (i) d.appendChild(document.createTextNode('  ·  '));
+      const l = el('a', null, a[1]); l.href = a[0]; l.style.cssText = 'color:#d9bd68;text-decoration:none'; d.appendChild(l);
+    });
+    f.appendChild(d);
+  }
+
+  function reserve(item, nights, guests, totalPi, btn) { openBooking(item, nights, guests, totalPi, btn); }
 
   function chips(list, onPick) {
     chipsEl.innerHTML = '';
@@ -514,6 +736,8 @@
 
   function start() {
     injectStyle();
+    addBookingStyle();
+    setTimeout(footerLinks, 400);
     interceptSearch();
     interceptVibe();
     friendlyPiMessages();
