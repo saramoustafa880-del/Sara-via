@@ -45,9 +45,73 @@ app.set('trust proxy', 1);
 
 app.use(
   helmet({
-    contentSecurityPolicy: false
+    contentSecurityPolicy: {
+      useDefaults: false,
+      directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"], baseUri: ["'none'"], formAction: ["'none'"] }
+    },
+    strictTransportSecurity: { maxAge: 63072000, includeSubDomains: true, preload: true },
+    referrerPolicy: { policy: 'no-referrer' },
+    crossOriginResourcePolicy: { policy: 'same-origin' }
   })
 );
+
+/* API responses are never cached or shared. */
+app.use('/api', (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Pragma', 'no-cache');
+  next();
+});
+
+/*
+|--------------------------------------------------------------------------
+| Abuse protection (API only)
+|--------------------------------------------------------------------------
+| Best-effort in-memory rate limit per client IP. On serverless hosting each
+| warm instance keeps its own counters, so this slows abuse but is not a
+| global limit. A shared store (for example Redis or a database) or a CDN/WAF
+| rule is needed for a hard limit before real sales.
+*/
+const RATE_BUCKETS = new Map();
+function rateLimit(name, max, windowMs) {
+  return (req, res, next) => {
+    const ip = String(req.headers['x-nf-client-connection-ip'] || req.ip || 'unknown').slice(0, 64);
+    const key = name + ':' + ip;
+    const now = Date.now();
+    let b = RATE_BUCKETS.get(key);
+    if (!b || now > b.reset) { b = { count: 0, reset: now + windowMs }; RATE_BUCKETS.set(key, b); }
+    b.count += 1;
+    if (RATE_BUCKETS.size > 5000) { for (const [k, v] of RATE_BUCKETS) { if (now > v.reset) RATE_BUCKETS.delete(k); } }
+    if (b.count > max) {
+      res.setHeader('Retry-After', String(Math.max(1, Math.ceil((b.reset - now) / 1000))));
+      return res.status(429).json({ success: false, error: 'Too many requests. Please wait and try again.', code: 'RATE_LIMITED' });
+    }
+    next();
+  };
+}
+
+/* Browsers always send Origin on cross-site writes: reject a write whose Origin is not ours. */
+function sameOriginGuard(req, res, next) {
+  if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') return next();
+  const origin = req.headers.origin;
+  if (origin) {
+    let host = '';
+    try { host = new URL(origin).host; } catch (e) { host = ''; }
+    const own = String(req.headers['x-forwarded-host'] || req.headers.host || '');
+    const extra = (process.env.CORS_ORIGIN || '').split(',').map((v) => v.trim()).filter(Boolean);
+    const ok = host && (host === own || extra.indexOf(origin) !== -1);
+    if (!ok) return res.status(403).json({ success: false, error: 'Origin not allowed.', code: 'ORIGIN_NOT_ALLOWED' });
+  }
+  if (req.method === 'POST' && !/json|urlencoded/i.test(String(req.headers['content-type'] || '')) && Number(req.headers['content-length'] || 0) > 0) {
+    return res.status(415).json({ success: false, error: 'Unsupported content type.', code: 'UNSUPPORTED_MEDIA_TYPE' });
+  }
+  next();
+}
+app.use('/api', rateLimit('api', 120, 60 * 1000), sameOriginGuard);
+app.use('/api/payments', rateLimit('pay', 20, 60 * 1000));
+app.use('/api/auth', rateLimit('auth', 30, 60 * 1000));
+app.use('/api/payments/a2u', rateLimit('a2u', 5, 60 * 1000));
+app.use('/api/bookings', rateLimit('book', 20, 60 * 1000));
+app.use('/api/providers', rateLimit('prov', 10, 60 * 1000));
 
 const allowedOrigins = (process.env.CORS_ORIGIN || '').split(',').map(value => value.trim()).filter(Boolean);
 app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : false, credentials: true }));
