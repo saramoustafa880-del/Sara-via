@@ -15,7 +15,7 @@
       reserve: 'Reserve with Pi', depositNote: 'Testnet demo deposit: 0.1 Test-Pi. The full price is shown for illustration only. No real money moves and nothing is booked.',
       results: 'results for', all: 'Showing all samples in this category', none: 'No sample matches that search. Try one of these:', clear: 'Clear',
       fromLabel: 'From', stay: 'Flight + stay', flight: 'Flight', cruise: 'Cruise', experience: 'Experience', transfer: 'Transfer',
-      paid: 'Demo deposit received on Pi Testnet. Payment ID', piNeeded: 'To pay, open SARA VIA in Pi Browser (or the Pi Sandbox). Outside Pi these actions cannot run.',
+      paid: 'Demo deposit received on Pi Testnet. Payment ID', piNeeded: 'To connect your Pi account or pay, open SARA VIA in Pi Browser (or the Pi Sandbox). Outside Pi these actions cannot run.',
       cancelled: 'Payment cancelled. No Test-Pi was moved.', failed: 'The payment did not complete. Please try again.',
       sending: 'Waiting for Pi...', contactKick: 'CONTACT', contactTitle: 'Talk to the SARA VIA team',
       contactBody: 'Questions about a trip, a partnership or this demo? Ask the concierge any time. It answers instantly and can summarise your plan for the team.',
@@ -28,7 +28,7 @@
       reserve: 'احجز بـ Pi', depositNote: 'عربون تجريبي على شبكة Testnet: 0.1 Test-Pi. السعر الكامل للعرض فقط. لا تتحرك أموال حقيقية ولا يتم حجز أي شيء.',
       results: 'نتائج عن', all: 'عرض كل النماذج في هذه الفئة', none: 'لا يوجد نموذج مطابق لبحثك. جرّبي واحدًا من هذه:', clear: 'مسح',
       fromLabel: 'من', stay: 'طيران + إقامة', flight: 'طيران', cruise: 'رحلة بحرية', experience: 'تجربة', transfer: 'انتقال',
-      paid: 'تم استلام العربون التجريبي على Pi Testnet. رقم الدفع', piNeeded: 'للدفع افتحي SARA VIA داخل متصفح Pi (أو Pi Sandbox). خارج Pi لا تعمل هذه الأزرار.',
+      paid: 'تم استلام العربون التجريبي على Pi Testnet. رقم الدفع', piNeeded: 'لربط حساب Pi أو الدفع افتحي SARA VIA داخل متصفح Pi (أو Pi Sandbox). خارج Pi لا تعمل هذه الأزرار.',
       cancelled: 'تم إلغاء الدفع. لم تتحرك أي عملات Test-Pi.', failed: 'لم تكتمل عملية الدفع. حاولي مرة أخرى.',
       sending: 'بانتظار Pi...', contactKick: 'تواصل', contactTitle: 'تحدثي مع فريق SARA VIA',
       contactBody: 'عندك سؤال عن رحلة أو شراكة أو هذا العرض التجريبي؟ اسألي المساعد في أي وقت. يرد فورًا ويقدر يلخّص خطتك للفريق.',
@@ -132,7 +132,7 @@
       '.svt-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}',
       '.svt-chip{border:1px solid rgba(217,189,104,.45);background:transparent;color:#d9bd68;border-radius:999px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}',
       '.svt-chip:hover,.svt-chip:focus-visible{background:rgba(217,189,104,.14)}',
-      '.svt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}',
+      '.svt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}',
       '.svt-card{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:rgba(8,20,36,.92);border:1px solid rgba(217,189,104,.28);color:#edf2f7}',
       '.svt-tag{display:flex;justify-content:space-between;gap:8px;font:700 11px/1 system-ui,sans-serif;letter-spacing:.12em;color:#d9bd68}',
       '.svt-tag span:last-child{color:#8fa3b8}',
@@ -308,8 +308,9 @@
   function runSearch(type, query, guests, opts) {
     const t = u();
     ensureSection();
-    const pool = CATALOG[type] || [];
-    let found = pool.filter((it) => destMatches(it, query) || matches(it, query));
+    const pool = type === 'all' ? ALL : (CATALOG[type] || []);
+    let found = pool.filter((it) => destMatches(it, query));
+    if (!found.length) found = pool.filter((it) => matches(it, query));
     let status;
     chipsEl.innerHTML = '';
     if (found.length) {
@@ -319,7 +320,7 @@
       /* Fall back to the whole catalog for the destination across other categories, then to the whole category. */
       const cross = ALL.filter((it) => destMatches(it, query));
       if (cross.length) { found = cross; status = cross.length + ' ' + t.results + ' "' + query + '"'; }
-      else { found = pool; status = t.none; chips(STAYS.slice(0, 8).map((s) => s.city), (name) => { const d = document.getElementById('destination'); if (d) d.value = name; runSearch('stay', name, guestsNow()); }); }
+      else { found = pool; status = t.none; chips(STAYS.slice(0, 8).map((s) => s.city), (name) => { const d = document.getElementById('destination'); if (d) d.value = name; runSearch('all', name, guestsNow()); }); }
     }
     show(found, status, guests, !(opts && opts.noScroll));
     if (!chipsEl.children.length && found.length) {
@@ -333,7 +334,7 @@
   function openDestination(name, scroll) {
     const d = document.getElementById('destination');
     if (d) d.value = name;
-    runSearch('stay', name, guestsNow(), { noScroll: scroll === false });
+    runSearch('all', name, guestsNow(), { noScroll: scroll === false });
   }
 
   function interceptSearch() {
