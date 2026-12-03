@@ -79,6 +79,12 @@
       '.sv-lm-card span{color:#d9bd68}',
       '@media (max-width:900px){.sv-lm-row{grid-template-columns:repeat(3,minmax(0,1fr))}}',
       '@media (max-width:520px){.sv-lm-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sv-globe{--g:200px;--gx:-70px;opacity:.26}.sv-plane{width:58px}.sv-bg::after{opacity:.3}}',
+      '@media (min-width:701px){.svc-fig:nth-child(4):last-child{grid-column:1/-1}.svc-fig:nth-child(5):last-child{grid-column:span 2}.svc-fig:nth-child(4):last-child img{aspect-ratio:21/9}}',
+      /* phones: plane stays visible and a little livelier, still light on the GPU */
+      '@media (max-width:520px){.sv-plane{width:74px;opacity:.78;animation-duration:19s;will-change:transform}.sv-globe{opacity:.34}.svc-fig figcaption{font-size:11px}.svt-wrap,.svc-wrap{padding:0 2px}}',
+      /* large screens: wider content, bigger globe and plane */
+      '@media (min-width:1600px){.sv-plane{width:124px;opacity:.6}.sv-globe{--g:440px;opacity:.38}.svt-wrap,.svc-wrap{max-width:1360px}.sv-lm-row{max-width:1320px}}',
+      '@media (min-width:2200px){.sv-plane{width:170px}.sv-globe{--g:560px}.svt-wrap,.svc-wrap{max-width:1680px}.sv-lm-row{max-width:1560px}.svc-fig img{min-height:240px}}',
       '@media (prefers-reduced-motion:reduce){.sv-globe .spin,.sv-globe .orbit i,.sv-plane{animation:none!important}.sv-plane{left:60%}.sv-lm-card{transition:none}.sv-lm-card:hover,.sv-lm-card:focus-visible{transform:none}}'
     ].join('\n');
   }
