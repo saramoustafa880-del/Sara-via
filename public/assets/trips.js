@@ -583,7 +583,7 @@
       '.svc-fig{margin:0;border-radius:16px;overflow:hidden;background:#0a1626;border:1px solid rgba(255,255,255,.08);position:relative}',
       '.svc-fig.big{grid-column:span 2;grid-row:span 2}',
       '.svc-fig img{display:block;width:100%;height:100%;min-height:180px;object-fit:cover;aspect-ratio:3/2}',
-      '.svc-fig.big img{aspect-ratio:auto}',
+      '.svc-fig.big img{aspect-ratio:4/3;max-height:640px}',
       '.svc-fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font-size:12px;color:#e6edf5;background:linear-gradient(transparent,rgba(3,8,16,.82))}',
       '.svc-actions{display:flex;gap:16px;align-items:center;justify-content:center;margin:18px 0 0;flex-wrap:wrap}',
       '.svc-credit{color:#d9bd68;font-size:14px}',
