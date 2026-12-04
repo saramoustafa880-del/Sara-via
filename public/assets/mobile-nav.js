@@ -12,7 +12,8 @@
       demo: 'Demo, Test-Pi', clear: 'Clear past trips from this device', cleared: 'Past trips cleared on this device.', del: 'Remove',
       meT: 'Profile', signed: 'Signed in with Pi as', notSigned: 'Not signed in yet.', connect: 'Connect Pi', openPi: 'Sign-in works inside Pi Browser.',
       points: 'Demo points', pointsNote: 'No value, cannot be transferred.', tripsN: 'Demo trips on this device', legal: 'Privacy', terms: 'Terms', safety: 'Safety', credits: 'Credits',
-      note: 'Testnet demo. Payments use Test-Pi with no monetary value.' },
+      note: 'Testnet demo. Payments use Test-Pi with no monetary value.',
+      winOpen: 'Demo change window: free changes and cancellation end in', winShut: 'Demo change window closed (48 h before the trip). Changes are no longer possible.', winNote: 'Example rule for this demo only. Real windows are set by each provider and shown before payment.', cancel: 'Cancel demo reservation', cancelledT: 'Cancelled (demo). Nothing was charged or refunded.' },
     ar: { home: 'الرئيسية', trips: 'الرحلات', group: 'المجموعة', past: 'رحلاتي', me: 'حسابي', close: 'إغلاق',
       pastT: 'رحلاتي السابقة', pastSub: 'حجوزات تجريبية محفوظة على هذا الجهاز فقط. ليست حجوزات حقيقية ولم يُصرف أي Pi حقيقي.',
       none: 'لا توجد رحلات تجريبية بعد. احجزي رحلة تجريبية وستظهر هنا.', browse: 'تصفحي الرحلات', repeat: 'كرري هذه الرحلة',
@@ -20,7 +21,8 @@
       demo: 'تجريبي، Test-Pi', clear: 'امسحي الرحلات السابقة من هذا الجهاز', cleared: 'تم مسح الرحلات السابقة من هذا الجهاز.', del: 'حذف',
       meT: 'حسابي', signed: 'مسجلة الدخول عبر Pi باسم', notSigned: 'لم يتم تسجيل الدخول بعد.', connect: 'اربطي Pi', openPi: 'تسجيل الدخول يعمل داخل Pi Browser.',
       points: 'نقاط تجريبية', pointsNote: 'بدون قيمة ولا يمكن تحويلها.', tripsN: 'رحلات تجريبية على هذا الجهاز', legal: 'الخصوصية', terms: 'الشروط', safety: 'الأمان', credits: 'الحقوق',
-      note: 'نسخة تجريبية على Testnet. الدفع بـ Test-Pi بلا قيمة مالية.' }
+      note: 'نسخة تجريبية على Testnet. الدفع بـ Test-Pi بلا قيمة مالية.',
+      winOpen: 'نافذة التعديل التجريبية: التعديل والإلغاء المجاني ينتهيان بعد', winShut: 'انتهت نافذة التعديل التجريبية (قبل الرحلة بـ 48 ساعة). لا يمكن التعديل الآن.', winNote: 'قاعدة مثال لهذه النسخة التجريبية فقط. كل مزوّد يحدد نوافذه الحقيقية وتظهر قبل الدفع.', cancel: 'ألغي الحجز التجريبي', cancelledT: 'أُلغي (تجريبي). لم يُخصم أو يُسترد أي مبلغ.' }
   };
   function T() { var l = (document.documentElement.lang || 'en').slice(0, 2); return TX[l] || TX.en; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -78,7 +80,7 @@
   function mark(k) { Object.keys(tabs).forEach(function (x) { tabs[x].setAttribute('aria-current', x === k ? 'true' : 'false'); }); }
 
   var ov = null, lastFocus = null;
-  function closeSheet() { if (ov) { ov.remove(); ov = null; document.removeEventListener('keydown', onKey); if (lastFocus && lastFocus.focus) lastFocus.focus(); } }
+  function closeSheet() { if (winTimer) { clearInterval(winTimer); winTimer = null; } if (ov) { ov.remove(); ov = null; document.removeEventListener('keydown', onKey); if (lastFocus && lastFocus.focus) lastFocus.focus(); } }
   function onKey(e) { if (e.key === 'Escape') closeSheet(); }
   function openSheet(title, build, k) {
     closeSheet(); lastFocus = document.activeElement; mark(k);
@@ -90,6 +92,10 @@
     document.body.appendChild(ov); document.addEventListener('keydown', onKey); x.focus();
   }
 
+  var DEADLINE_H = 48, winTimer = null;
+  function deadlineOf(r) { var d = new Date(String(r.date || '') + 'T00:00:00'); return isNaN(d.getTime()) ? null : d.getTime() - DEADLINE_H * 3600000; }
+  function leftText(ms) { var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return (d ? d + 'd ' : '') + h + 'h ' + mm + 'm'; }
+  function tickWin() { [].forEach.call(document.querySelectorAll('.svn-win'), function (w) { if (w._u) w._u(); }); }
   function repeatTrip(rec) {
     closeSheet();
     var S = window.SaraViaTrips;
@@ -117,11 +123,20 @@
         if (r.ref) parts.push(t.ref + ' ' + r.ref);
         c.appendChild(el('div', 'svn-meta', parts.join(' \u00b7 ')));
         c.appendChild(el('span', 'svn-badge', t.demo));
+        var dlMs = deadlineOf(r), open = false;
+        if (r.status === 'cancelled') { c.appendChild(el('div', 'svn-note', t.cancelledT)); }
+        else if (dlMs != null) {
+          var w = el('div', 'svn-win'); w.style.cssText = 'margin-top:8px;font-size:13px;color:#d9bd68;font-weight:600';
+          w._u = function () { var ms = dlMs - Date.now(); w.textContent = ms > 0 ? t.winOpen + ' ' + leftText(ms) : t.winShut; };
+          w._u(); open = dlMs - Date.now() > 0; c.appendChild(w); c.appendChild(el('div', 'svn-note', t.winNote));
+        }
         var row = el('div', 'svn-row');
         var rp = el('button', 'svn-btn', t.repeat); rp.type = 'button'; rp.addEventListener('click', function () { repeatTrip(r); }); row.appendChild(rp);
+        if (open) { var cb = el('button', 'svn-btn alt', t.cancel); cb.type = 'button'; cb.addEventListener('click', function () { var l = bookings(); if (l[i]) { l[i].status = 'cancelled'; l[i].cancelledAt = new Date().toISOString(); saveBookings(l); } pastSheet(); }); row.appendChild(cb); }
         var dl = el('button', 'svn-btn alt', t.del); dl.type = 'button'; dl.addEventListener('click', function () { var l = bookings(); l.splice(i, 1); saveBookings(l); pastSheet(); }); row.appendChild(dl);
         c.appendChild(row); c.appendChild(el('div', 'svn-note', t.repeatNote)); sh.appendChild(c);
       });
+      if (!winTimer) winTimer = setInterval(tickWin, 30000);
       var cl = el('button', 'svn-btn alt', t.clear); cl.type = 'button'; cl.addEventListener('click', function () { saveBookings([]); pastSheet(); }); sh.appendChild(cl);
     }, 'past');
   }
