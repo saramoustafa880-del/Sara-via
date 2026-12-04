@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * Traveler reviews (Testnet).
+ * Traveler reviews (Testnet). Env vars are read at startup, so redeploy after changing them.
  * - Sign-in with Pi is required to post. The Pi token is verified server-side with Pi.
  * - New reviews are stored as "pending" and are hidden until the owner approves them.
  * - No seeded or fake reviews. Nothing is returned publicly except approved reviews.
