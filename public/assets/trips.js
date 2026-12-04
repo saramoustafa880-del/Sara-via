@@ -831,7 +831,7 @@
     setTimeout(buildContact, 1500);
     setTimeout(wireDestinationCards, 800);
     new MutationObserver(() => { renderHead(); buildCountries(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    window.SaraViaTrips = { catalog: ALL, search: runSearch, open: openDestination, points: getPoints };
+    window.SaraViaTrips = { catalog: ALL, search: runSearch, open: openDestination, points: getPoints, repeat: function (id, g) { const item = ALL.find((x) => x.id === id); if (!item) return false; ensureSection(); renderHead(); statusEl.textContent = item.title; chipsEl.innerHTML = ''; gridEl.innerHTML = ''; gridEl.appendChild(cardFor(item, Math.min(6, Math.max(1, parseInt(g, 10) || 2)))); wrap.scrollIntoView({ behavior: 'smooth', block: 'start' }); return true; } };
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
