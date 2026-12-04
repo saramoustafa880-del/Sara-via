@@ -39,3 +39,8 @@ Photos on the destination cards come from Wikimedia Commons. Every file has a fr
 | Istanbul | 5 | Exterior of Sultan Ahmed I Mosque in Istanbul, Turkey 002.jpg | Moonik | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Exterior_of_Sultan_Ahmed_I_Mosque_in_Istanbul,_Turkey_002.jpg |
 | Istanbul | 6 | Haliç, Metro Köprüsü ve Galata Kulesi 2015.jpg | Hamdigumus | CC0 | https://commons.wikimedia.org/wiki/File:Hali%C3%A7,_Metro_K%C3%B6pr%C3%BCs%C3%BC_ve_Galata_Kulesi_2015.jpg |
 | Istanbul | 7 | The Maiden's Tower(Kız Kulesi or Leander's Tower), Bosphorus, Istanbul, Turkiye (Ank Kumar, Infosys Limited) 06.jpg | Ank Kumar | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:The_Maiden%27s_Tower(K%C4%B1z_Kulesi_or_Leander%27s_Tower),_Bosphorus,_Istanbul,_Turkiye_(Ank_Kumar,_Infosys_Limited)_06.jpg |
+| Swiss Alps | 1 | CH.VS.Zermatt 2021-10-17 Matterhorn 8726.jpg | Roy Egloff | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:CH.VS.Zermatt_2021-10-17_Matterhorn_8726.jpg |
+| Patagonia | 1 | Parque nacional Torres del Paine, 2019 0467.jpg | Draceane | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Parque_nacional_Torres_del_Paine,_2019_0467.jpg |
+| Queenstown | 1 | Queenstown Bay Lake Wakatipu 01.jpg | Krzysztof Golik | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Queenstown_Bay_Lake_Wakatipu_01.jpg |
+| Bora Bora | 1 | Bora Bora - Mt Otemanu.jpg | rachel_thecat | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Bora_Bora_-_Mt_Otemanu.jpg |
+| Orlando | 1 | Lake Eola and Orlando Skyline seen in 2024.jpg | JER3L1337 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Lake_Eola_and_Orlando_Skyline_seen_in_2024.jpg |
