@@ -757,7 +757,7 @@
     const fastBtn = () => {
       if (inPi) return;
       const cb = document.getElementById('connectPiButton');
-      if (cb && !cb.dataset.svFast && cb.parentNode) { cb.dataset.svFast = '1'; const nb = cb.cloneNode(true); cb.parentNode.replaceChild(nb, cb); nb.addEventListener('click', () => { ensureStatusToast(t().piNeeded); }); }
+      if (cb && !document.documentElement.dataset.svFastBtn) { document.documentElement.dataset.svFastBtn = '1'; document.addEventListener('click', (ev) => { const x = ev.target.closest && ev.target.closest('#connectPiButton'); if (!x) return; ev.preventDefault(); ev.stopImmediatePropagation(); ensureStatusToast(t().piNeeded); }, true); }
     };
     fastFail(); fastBtn(); window.addEventListener('load', () => { fastFail(); fastBtn(); }); setTimeout(() => { fastFail(); fastBtn(); }, 1600);
     /* Receive button: show a friendly line when Pi is missing. */
