@@ -99,8 +99,8 @@
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\u0600-\u06ff ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const el = (tag, cls, text) => { const d = document.createElement(tag); if (cls) d.className = cls; if (text != null) d.textContent = text; return d; };
   const fmt = (n) => (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 }) + ' π';
-  /* Demo prices: per person 0.1 to 0.5 Test-Pi, rising with trip length and category (about 0.2 to 1 for 2 guests). */
-  const demoPi = (units) => Math.round((0.1 + 0.4 * Math.pow(Math.min(units, 693) / 693, 0.8)) * 100) / 100;
+  /* Demo prices: per person 0.1 to 0.3 Test-Pi, rising with trip length and category. The floor equals the flat 0.1 demo deposit, so a total is never below the deposit. */
+  const demoPi = (units) => Math.round((0.1 + 0.2 * Math.pow(Math.min(units, 693) / 693, 0.8)) * 100) / 100;
   const discount = (n) => (n >= 7 ? 0.9 : n >= 5 ? 0.95 : 1);
   const stayPrice = (item, n) => Math.round(item.night * n * discount(n));
   const typeLabel = (t) => u()[{ stay: 'stay', flight: 'flight', cruise: 'cruise', experience: 'experience', transfer: 'transfer' }[t]];
