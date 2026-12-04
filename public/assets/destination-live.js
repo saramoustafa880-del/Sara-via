@@ -120,8 +120,9 @@
     var s = document.getElementById('svCountries');
     if (!s) { setTimeout(start, 600); return; }
     refresh();
-    new MutationObserver(function (recs) { if (strip && recs.every(function (r) { return strip.contains(r.target); })) return; refresh(); }).observe(s, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] });
-    timer = setInterval(function () { if (!document.hidden) paint(); }, 20000);
+    s.addEventListener('click', function () { setTimeout(refresh, 120); });
+    var n = 0;
+    setInterval(function () { if (document.hidden) return; refresh(); n++; if (n % 10 === 0) paint(); }, 2000);
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
