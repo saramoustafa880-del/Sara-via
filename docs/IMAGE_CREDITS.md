@@ -1,6 +1,6 @@
 # Destination photo credits
 
-Photos on the destination cards come from Wikimedia Commons. Every file has a free licence that allows commercial use: public domain, CC0, CC BY or CC BY-SA. Images are resized and compressed (WebP). The credits are also shown on the site at /credits.
+The table below lists the Wikimedia Commons photos used on the destination cards. Each has a free licence that allows commercial use: public domain, CC0, CC BY or CC BY-SA. Pexels photos are used under the Pexels licence and are credited on the site at /credits. Images are resized and compressed (WebP).
 
 | Destination | # | File | Author | Licence | Source page |
 |---|---|---|---|---|---|
