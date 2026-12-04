@@ -181,7 +181,7 @@
     p.querySelector('.svt-pt-note').textContent = t.pointsNote;
   }
 
-  let wrap, statusEl, gridEl, chipsEl, headEl, lastView = null;
+  let wrap, statusEl, gridEl, chipsEl, headEl, lastView = null, curShow = null, pendingRes = null;
 
   function ensureSection() {
     if (wrap) return;
@@ -545,6 +545,8 @@
       const anchor = document.getElementById('svTrips');
       if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor); else return;
     }
+    if (!COUNTRIES[ctState.country]) ctState = { country: 0, city: 0 };
+    if (!COUNTRIES[ctState.country].cities[ctState.city]) ctState.city = 0;
     const t = ctx(); const C = COUNTRIES[ctState.country]; const city = C.cities[ctState.city];
     sec.textContent = '';
     const head = el('div', 'svt-head'); head.appendChild(el('span', 'svt-kick', t.kick)); head.appendChild(el('h2', null, t.title)); head.appendChild(el('p', null, t.sub)); sec.appendChild(head);
@@ -609,14 +611,29 @@
     statusEl.textContent = statusText || '';
     gridEl.innerHTML = '';
     items.forEach((it) => gridEl.appendChild(cardFor(it, guests)));
+    /* Remember what is shown so a live language switch can redraw it in the new language. */
+    const key = ['popular', 'all', 'none'].find((k) => Object.keys(UI).some((l) => UI[l] && UI[l][k] === statusText));
+    curShow = { items, guests, key: key || null, res: key ? null : pendingRes };
+    pendingRes = null;
     if (scroll !== false) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* Redraw the visible trip cards, status line and chips in the current language. */
+  function relang() {
+    if (!curShow || !gridEl) return;
+    const t = u();
+    if (curShow.key) statusEl.textContent = t[curShow.key];
+    else if (curShow.res) statusEl.textContent = curShow.res.n + ' ' + t.results + ' "' + curShow.res.q + '"';
+    gridEl.innerHTML = '';
+    curShow.items.forEach((it) => gridEl.appendChild(cardFor(it, curShow.guests)));
+    chipsEl.querySelectorAll('.svt-chip[data-k]').forEach((b) => { b.textContent = b.dataset.k === 'more' ? t.more + ' (' + ALL.length + ')' : t.clear; });
   }
 
   function showFeatured() {
     const t = u();
     show(STAYS.slice(0, 8), t.popular, 2, false);
     const more = el('button', 'svt-chip', t.more + ' (' + ALL.length + ')');
-    more.type = 'button';
+    more.type = 'button'; more.dataset.k = 'more';
     more.addEventListener('click', () => { show(ALL, t.all, guestsNow(), false); chipsEl.innerHTML = ''; });
     chipsEl.appendChild(more);
   }
@@ -644,10 +661,11 @@
       if (cross.length) { found = cross; status = cross.length + ' ' + t.results + ' "' + query + '"'; }
       else { found = pool; status = t.none; chips(STAYS.slice(0, 8).map((s) => s.city), (name) => { const d = document.getElementById('destination'); if (d) d.value = name; runSearch('all', name, guestsNow()); }); }
     }
+    pendingRes = /"$/.test(status) ? { n: found.length, q: query } : null;
     show(found, status, guests, !(opts && opts.noScroll));
     if (!chipsEl.children.length && found.length) {
       const clear = el('button', 'svt-chip', t.clear);
-      clear.type = 'button';
+      clear.type = 'button'; clear.dataset.k = 'clear';
       clear.addEventListener('click', () => { show(pool, t.all, guestsNow(), false); chipsEl.innerHTML = ''; });
       chipsEl.appendChild(clear);
     }
@@ -746,6 +764,12 @@
       } catch (_) {}
     };
     wrap(); window.addEventListener('load', wrap); setTimeout(wrap, 1500);
+    /* Connect Pi outside Pi Browser: answer at once with a visible line. */
+    document.addEventListener('click', (ev) => {
+      if (inPi) return;
+      const b = ev.target.closest && ev.target.closest('#connectPiButton');
+      if (b) { ev.stopImmediatePropagation(); ev.preventDefault(); ensureStatusToast(t().piNeeded); }
+    }, true);
     /* Receive button: show a friendly line when Pi is missing. */
     document.addEventListener('click', (ev) => {
       const b = ev.target.closest && ev.target.closest('#svReceiveBtn, #piPaymentButton');
@@ -816,7 +840,7 @@
     setTimeout(buildContact, 300);
     setTimeout(buildContact, 1500);
     setTimeout(wireDestinationCards, 800);
-    new MutationObserver(() => { renderHead(); buildCountries(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    new MutationObserver(() => { renderHead(); relang(); buildCountries(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     window.SaraViaTrips = { catalog: ALL, search: runSearch, open: openDestination, points: getPoints };
   }
 
