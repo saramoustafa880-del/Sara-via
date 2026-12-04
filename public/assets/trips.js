@@ -754,7 +754,12 @@
       if (typeof window.createPiPayment === 'function' && !window.createPiPayment.__svFast) { window.createPiPayment = () => { need(); return Promise.reject(new Error(t().piNeeded)); }; window.createPiPayment.__svFast = true; }
       if (typeof window.receiveTestPi === 'function' && !window.receiveTestPi.__svFast) { window.receiveTestPi = () => { need(); return Promise.reject(new Error(t().piNeeded)); }; window.receiveTestPi.__svFast = true; }
     };
-    fastFail(); window.addEventListener('load', fastFail); setTimeout(fastFail, 1600);
+    const fastBtn = () => {
+      if (inPi) return;
+      const cb = document.getElementById('connectPiButton');
+      if (cb && !cb.dataset.svFast && cb.parentNode) { cb.dataset.svFast = '1'; const nb = cb.cloneNode(true); cb.parentNode.replaceChild(nb, cb); nb.addEventListener('click', () => { ensureStatusToast(t().piNeeded); }); }
+    };
+    fastFail(); fastBtn(); window.addEventListener('load', () => { fastFail(); fastBtn(); }); setTimeout(() => { fastFail(); fastBtn(); }, 1600);
     /* Receive button: show a friendly line when Pi is missing. */
     document.addEventListener('click', (ev) => {
       const b = ev.target.closest && ev.target.closest('#svReceiveBtn, #piPaymentButton');
