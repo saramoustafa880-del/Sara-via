@@ -19,3 +19,6 @@ create index if not exists reviews_uid_created_idx on public.reviews (pi_uid, cr
 
 -- Only the server (service role key) reads and writes this table.
 alter table public.reviews enable row level security;
+
+-- The server connects as the service_role role, which needs table grants.
+grant select, insert, update on public.reviews to service_role;
