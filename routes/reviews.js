@@ -92,7 +92,7 @@ router.get('/', async (req, res) => {
     }));
     return res.json({ success: true, configured: true, reviews });
   } catch (e) {
-    return res.status(502).json({ success: false, code: 'REVIEWS_UNAVAILABLE', error: 'Reviews are unavailable right now.', upstreamStatus: e.status || null });
+    return fail(res, 502, 'REVIEWS_UNAVAILABLE', 'Reviews are unavailable right now.');
   }
 });
 
@@ -130,7 +130,7 @@ router.get('/pending', async (req, res) => {
     const rows = await db('reviews?status=eq.pending&select=id,rating,body,pi_username,created_at&order=created_at.asc&limit=50', 'GET');
     return res.json({ success: true, pending: Array.isArray(rows) ? rows : [] });
   } catch (e) {
-    return res.status(502).json({ success: false, code: 'REVIEWS_UNAVAILABLE', error: 'Reviews are unavailable right now.', upstreamStatus: e.status || null });
+    return fail(res, 502, 'REVIEWS_UNAVAILABLE', 'Reviews are unavailable right now.');
   }
 });
 
