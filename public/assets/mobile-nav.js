@@ -11,7 +11,7 @@
       repeatNote: 'Opens the trip again so you can choose dates and reserve a new demo.', ref: 'Ref', guests: 'guests', guest: 'guest', nights: 'nights',
       demo: 'Demo, Test-Pi', clear: 'Clear past trips from this device', cleared: 'Past trips cleared on this device.', del: 'Remove',
       meT: 'Profile', signed: 'Signed in with Pi as', notSigned: 'Not signed in yet.', connect: 'Connect Pi', openPi: 'Sign-in works inside Pi Browser.',
-      points: 'Demo points', pointsNote: 'No value, cannot be transferred.', trips: 'Demo trips on this device', legal: 'Privacy', terms: 'Terms', safety: 'Safety', credits: 'Credits',
+      points: 'Demo points', pointsNote: 'No value, cannot be transferred.', tripsN: 'Demo trips on this device', legal: 'Privacy', terms: 'Terms', safety: 'Safety', credits: 'Credits',
       note: 'Testnet demo. Payments use Test-Pi with no monetary value.' },
     ar: { home: 'الرئيسية', trips: 'الرحلات', group: 'المجموعة', past: 'رحلاتي', me: 'حسابي', close: 'إغلاق',
       pastT: 'رحلاتي السابقة', pastSub: 'حجوزات تجريبية محفوظة على هذا الجهاز فقط. ليست حجوزات حقيقية ولم يُصرف أي Pi حقيقي.',
@@ -19,7 +19,7 @@
       repeatNote: 'تفتح الرحلة من جديد لتختاري التاريخ وتحجزي نسخة تجريبية جديدة.', ref: 'رقم', guests: 'ضيوف', guest: 'ضيف', nights: 'ليالٍ',
       demo: 'تجريبي، Test-Pi', clear: 'امسحي الرحلات السابقة من هذا الجهاز', cleared: 'تم مسح الرحلات السابقة من هذا الجهاز.', del: 'حذف',
       meT: 'حسابي', signed: 'مسجلة الدخول عبر Pi باسم', notSigned: 'لم يتم تسجيل الدخول بعد.', connect: 'اربطي Pi', openPi: 'تسجيل الدخول يعمل داخل Pi Browser.',
-      points: 'نقاط تجريبية', pointsNote: 'بدون قيمة ولا يمكن تحويلها.', trips: 'رحلات تجريبية على هذا الجهاز', legal: 'الخصوصية', terms: 'الشروط', safety: 'الأمان', credits: 'الحقوق',
+      points: 'نقاط تجريبية', pointsNote: 'بدون قيمة ولا يمكن تحويلها.', tripsN: 'رحلات تجريبية على هذا الجهاز', legal: 'الخصوصية', terms: 'الشروط', safety: 'الأمان', credits: 'الحقوق',
       note: 'نسخة تجريبية على Testnet. الدفع بـ Test-Pi بلا قيمة مالية.' }
   };
   function T() { var l = (document.documentElement.lang || 'en').slice(0, 2); return TX[l] || TX.en; }
@@ -141,7 +141,7 @@
       sh.appendChild(c);
       var pts = 0; try { pts = window.SaraViaTrips && window.SaraViaTrips.points ? window.SaraViaTrips.points() : 0; } catch (_) {}
       var s1 = el('div', 'svn-stat'); s1.appendChild(el('span', null, t.points)); s1.appendChild(el('strong', null, String(pts))); sh.appendChild(s1);
-      var s2 = el('div', 'svn-stat'); s2.appendChild(el('span', null, t.trips)); s2.appendChild(el('strong', null, String(bookings().length))); sh.appendChild(s2);
+      var s2 = el('div', 'svn-stat'); s2.appendChild(el('span', null, t.tripsN)); s2.appendChild(el('strong', null, String(bookings().length))); sh.appendChild(s2);
       sh.appendChild(el('div', 'svn-note', t.pointsNote));
       var links = el('div', 'svn-links');
       [['/privacy.html', t.legal], ['/terms.html', t.terms], ['/safety.html', t.safety], ['/credits.html', t.credits]].forEach(function (p) { var a = el('a', null, p[1]); a.href = p[0]; links.appendChild(a); });
