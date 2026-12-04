@@ -137,9 +137,9 @@
     const payBtn = el('button', 'gt-pay', 'π'); payBtn.type = 'button';
     payBtn.addEventListener('click', () => {
       const s = share();
-      if (s <= 0) return;
+      if (s <= 0) { budget.focus(); budget.style.outline = '2px solid #d9bd68'; setTimeout(() => { budget.style.outline = ''; }, 1500); return; }
       if (typeof window.createPiPayment === 'function') {
-        window.createPiPayment({ amount: +s.toFixed(2), memo: 'SARA VIA Group Trip Share', metadata: { purpose: 'group_trip_share' } });
+        Promise.resolve(window.createPiPayment({ amount: +s.toFixed(2), memo: 'SARA VIA Group Trip Share', metadata: { purpose: 'group_trip_share' } })).catch(() => {});
       }
     });
     root.appendChild(payBtn);
