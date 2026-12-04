@@ -726,12 +726,12 @@
     const fix = (node) => {
       if (!node || !node.id) return;
       const s = node.textContent || '';
-      if (node.id === 'svPayDebug' && /debug:/i.test(s)) {
+      if ((node.id === 'svPayDebug' || node.id === 'svAuthDebug') && /debug:/i.test(s)) {
         console.warn('[SARA VIA]', s);
         node.textContent = /cancel/i.test(s) ? t().cancelled : looksPiMissing(s) ? t().piNeeded : t().failed;
       }
     };
-    new MutationObserver(() => fix(document.getElementById('svPayDebug'))).observe(document.body, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(() => { fix(document.getElementById('svPayDebug')); fix(document.getElementById('svAuthDebug')); }).observe(document.body, { childList: true, subtree: true, characterData: true });
     /* Do not hang forever on "Authenticating" outside Pi Browser. */
     const inPi = /PiBrowser/i.test(navigator.userAgent) || window.self !== window.top || window.__svSandbox;
     const wrap = () => {
@@ -746,6 +746,15 @@
       } catch (_) {}
     };
     wrap(); window.addEventListener('load', wrap); setTimeout(wrap, 1500);
+    /* Outside Pi Browser, answer Pi actions at once with a friendly line instead of a long wait. */
+    const fastFail = () => {
+      if (inPi) return;
+      const need = () => { ensureStatusToast(t().piNeeded); };
+      if (typeof window.connectPi === 'function' && !window.connectPi.__svFast) { window.connectPi = () => { need(); return Promise.resolve({ success: false, error: 'pi_browser_required' }); }; window.connectPi.__svFast = true; }
+      if (typeof window.createPiPayment === 'function' && !window.createPiPayment.__svFast) { window.createPiPayment = () => { need(); return Promise.reject(new Error(t().piNeeded)); }; window.createPiPayment.__svFast = true; }
+      if (typeof window.receiveTestPi === 'function' && !window.receiveTestPi.__svFast) { window.receiveTestPi = () => { need(); return Promise.reject(new Error(t().piNeeded)); }; window.receiveTestPi.__svFast = true; }
+    };
+    fastFail(); window.addEventListener('load', fastFail); setTimeout(fastFail, 1600);
     /* Receive button: show a friendly line when Pi is missing. */
     document.addEventListener('click', (ev) => {
       const b = ev.target.closest && ev.target.closest('#svReceiveBtn, #piPaymentButton');
