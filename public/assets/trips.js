@@ -841,7 +841,7 @@
     setTimeout(buildContact, 1500);
     setTimeout(wireDestinationCards, 800);
     new MutationObserver(() => { renderHead(); relang(); buildCountries(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    window.SaraViaTrips = { catalog: ALL, search: runSearch, open: openDestination, points: getPoints };
+    window.SaraViaTrips = { catalog: ALL, search: runSearch, open: openDestination, points: getPoints, book: openBooking };
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
