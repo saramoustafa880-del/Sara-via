@@ -141,3 +141,47 @@ body .svt-n{white-space:nowrap;font-size:11.5px!important}
 @media(prefers-reduced-motion:reduce){.lx-plane{animation:none}}
 
 .lx-fade{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
+
+
+/* =========================================================
+   ARABIC DISPLAY TYPE
+   Latin display faces (Playfair Display, Instrument Serif) have no
+   Arabic glyphs, and tight/wide tracking breaks Arabic joining.
+   In Arabic, display elements use an Arabic-capable stack with
+   normal letterforms: no letter-spacing, no italic.
+========================================================= */
+html[lang="ar"] .hero-title,
+html[lang="ar"] .hero-title span,
+html[lang="ar"] h2,
+html[lang="ar"] .svt-head h2,
+html[lang="ar"] .svt-card h3,
+html[lang="ar"] .svt-price,
+html[lang="ar"] .svn-h h2,
+html[lang="ar"] .svn-card h3,
+html[lang="ar"] .lx-orbit h2,
+html[lang="ar"] .hero-stats strong,
+html[lang="ar"] .hero-stat strong,
+html[lang="ar"] .svc-country,
+html[lang="ar"] .svb-h h3,
+html[lang="ar"] .svh-head h2,
+html[lang="ar"] .svh-card h3,
+html[lang="ar"] .search-heading,
+html[lang="ar"] #svAsst .sva-head strong {
+  font-family: "DM Sans", -apple-system, "Segoe UI", Tahoma, Arial, sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+}
+
+/* Arabic takes no letter-spacing anywhere: kickers, eyebrows, badges, pills */
+html[lang="ar"] .section-kicker,
+html[lang="ar"] .svt-kick,
+html[lang="ar"] .lx-orbit .lx-k,
+html[lang="ar"] .svh-kick,
+html[lang="ar"] .svh-badge,
+html[lang="ar"] .svh-topline,
+html[lang="ar"] .hero-eyebrow,
+html[lang="ar"] .hero-demo-note,
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .section-eyebrow {
+  letter-spacing: normal !important;
+}
