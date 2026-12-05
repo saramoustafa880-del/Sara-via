@@ -62,7 +62,7 @@ window.SARAVIA_LANG.es = {
   'Explore': 'Explorar', 'Destinations': 'Destinos', 'About': 'Acerca de', 'Contact': 'Contacto',
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA. Todos los derechos reservados.',
   'Privacy Policy': 'Política de privacidad', 'Terms of Service': 'Términos del servicio',
-  'Pi DEMO · WEB3 TRAVEL': 'PI DEMO · VIAJES WEB3',
+  'Pi DEMO · WEB3 TRAVEL': 'Pi DEMO · VIAJES WEB3',
   'SARA VIA Home': 'Inicio de SARA VIA', 'Main navigation': 'Navegación principal', 'Open menu': 'Abrir menú', 'Travel type': 'Tipo de viaje', 'City or airport': 'Ciudad o aeropuerto', 'Swap locations': 'Intercambiar ubicaciones', 'Where to?': '¿A dónde?',
   'Registered business name': 'Nombre comercial registrado', 'Tell us about your service, locations and booking capabilities.': 'Cuéntanos sobre tu servicio, ubicaciones y capacidad de reserva.',
   /* Stays & hotels section */
