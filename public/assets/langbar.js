@@ -5,6 +5,21 @@
   const NAMES = { en: 'English', ar: 'العربية', tr: 'Türkçe', es: 'Español', de: 'Deutsch', hi: 'हिन्दी', zh: '中文', ja: '日本語', fr: 'Français', pt: 'Português', ru: 'Русский', it: 'Italiano', id: 'Bahasa Indonesia', ur: 'اردو', bn: 'বাংলা', fa: 'فارسی', ko: '한국어', vi: 'Tiếng Việt', nl: 'Nederlands', pl: 'Polski' };
   let btn, btn2, trigger, pop, openState = false, ICON = '';
 
+
+  /* Hero demo banner: translated here because it is a static line in the page. Edits the original text node so the site switcher can still restore English. */
+  const DEMO_EN = 'Demo preview: sample trips and prices are illustrations. Nothing is sold yet.';
+  const DEMO = {"ar": "نسخة تجريبية: الرحلات والأسعار أمثلة توضيحية. لا يُباع شيء حتى الآن.", "tr": "Demo önizleme: örnek geziler ve fiyatlar yalnızca gösterim amaçlıdır. Henüz hiçbir şey satılmamaktadır.", "es": "Vista previa de demostración: los viajes y precios de ejemplo son ilustrativos. Todavía no se vende nada.", "de": "Demo-Vorschau: Beispielreisen und Preise dienen nur der Veranschaulichung. Es wird noch nichts verkauft.", "hi": "डेमो प्रीव्यू: नमूना यात्राएँ और कीमतें केवल उदाहरण हैं। अभी कुछ भी बेचा नहीं जा रहा है।", "zh": "演示预览：示例行程和价格仅供说明。目前不出售任何商品。", "ja": "デモプレビュー：サンプルの旅行と価格は例示です。現在、販売は行っていません。", "fr": "Aperçu de démonstration : les voyages et les prix d'exemple sont des illustrations. Rien n'est encore vendu.", "pt": "Pré-visualização de demonstração: as viagens e os preços de exemplo são ilustrativos. Nada está à venda ainda.", "ru": "Демо-версия: примеры поездок и цен приведены для иллюстрации. Пока ничего не продаётся.", "it": "Anteprima dimostrativa: i viaggi e i prezzi di esempio sono solo illustrativi. Per ora non si vende nulla.", "id": "Pratinjau demo: contoh perjalanan dan harga hanya sebagai ilustrasi. Belum ada yang dijual.", "ur": "ڈیمو پیش نظارہ: نمونہ کے سفر اور قیمتیں صرف مثال کے لیے ہیں۔ ابھی کچھ فروخت نہیں ہو رہا۔", "bn": "ডেমো প্রিভিউ: নমুনা ভ্রমণ ও দাম শুধু উদাহরণের জন্য। এখনো কিছু বিক্রি হচ্ছে না।", "fa": "پیش‌نمایش آزمایشی: سفرها و قیمت‌های نمونه فقط برای نمایش هستند. هنوز چیزی فروخته نمی‌شود.", "ko": "데모 미리보기: 샘플 여행과 가격은 예시일 뿐입니다. 아직 판매되는 것은 없습니다.", "vi": "Bản xem thử: các chuyến đi và giá mẫu chỉ mang tính minh họa. Hiện chưa bán gì.", "nl": "Demo-voorbeeld: de voorbeeldreizen en prijzen zijn illustraties. Er wordt nog niets verkocht.", "pl": "Podgląd demo: przykładowe podróże i ceny służą wyłącznie jako ilustracja. Na razie nic nie jest sprzedawane."};
+  function demoNote() {
+    const p = document.querySelector('.hero-demo-note');
+    if (!p) return;
+    const n = Array.from(p.childNodes).find((c) => c.nodeType === 3 && c.nodeValue.trim());
+    if (!n) return;
+    if (!p.dataset.raw) p.dataset.raw = n.nodeValue;
+    const lead = p.dataset.raw.match(/^\s*/)[0], trail = p.dataset.raw.match(/\s*$/)[0];
+    const cur = (document.documentElement.lang || 'en').toLowerCase();
+    n.nodeValue = lead + (DEMO[cur] || DEMO_EN) + trail;
+  }
+
   function css() {
     const s = document.createElement('style');
     s.textContent = [
@@ -94,8 +109,8 @@
       }
     });
     window.addEventListener('resize', place); window.addEventListener('scroll', place, { passive: true });
-    new MutationObserver(() => { sync(); place(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
-    sync();
+    new MutationObserver(() => { sync(); place(); demoNote(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+    sync(); demoNote();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
