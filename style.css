@@ -2379,7 +2379,7 @@ section {
   }
 
   .header-actions {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   .pi-connect-button {
