@@ -9,7 +9,7 @@
 
   const I18N = {
     en: { from: 'sample from', stats: [['20', 'languages'], ['24/7', 'guided assistant'], ['Pi', 'works with Pi (Testnet demo)']] },
-    ar: { from: 'مثال ابتداءً من', stats: [['20', 'لغة'], ['24/7', 'مساعد موجّه'], ['Pi', 'يعمل مع Pi (تجربة Testnet)']] }
+    ar: { from: 'مثال: ابتداءً من', stats: [['20', 'لغة'], ['24/7', 'مساعد موجّه'], ['Pi', 'يعمل مع Pi (تجربة Testnet)']] }
   };
   const ui = () => I18N[lang()] || I18N.en;
 
