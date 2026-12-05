@@ -10,7 +10,7 @@
       title: 'SARA VIA Assistant', sub: 'Trips, booking and Pi payments', open: 'Open the assistant', close: 'Close the assistant', ph: 'Ask about trips, booking or Pi...', send: 'Send',
       hi: 'Welcome to SARA VIA. Ask me about trips and prices, how booking works, paying with Pi, or how to reach the team.',
       chips: ['How much is a trip to Paris?', 'How does booking work?', 'How do I pay with Pi?', 'What is SARA VIA?', 'How do I contact you?'],
-      show: 'Show these trips', browse: 'Browse all trips', contactBtn: 'Go to contact', partnerBtn: 'Apply as a partner',
+      greet: 'Hi! I\'m your assistant. Ask me about trips and Pi.', gclose: 'Dismiss', show: 'Show these trips', browse: 'Browse all trips', contactBtn: 'Go to contact', partnerBtn: 'Apply as a partner',
       pi: 'To connect your Pi account or pay, open SARA VIA in Pi Browser. Outside Pi these actions cannot run.\n\nPayments use Test-Pi on the Pi Testnet only. No real Pi or money moves. Prices are demo prices for illustration only and nothing is booked.\n\nWe never ask for wallet seeds, passwords or API keys.',
       book: 'Pick a trip with the search box or the trip cards, choose nights and guests, then tap "Reserve with Pi" and follow the short steps.\n\nPayments use Test-Pi on the Pi Testnet only. No real Pi or money moves. Prices are demo prices for illustration only and nothing is booked.',
       about: (n) => 'SARA VIA is a premium global travel platform connecting flights, hotels, cruises, experiences and Web3. You can browse ' + n + ' sample trips and try a demo reservation with Pi.\n\nThis is a demo: prices are samples and nothing is booked.',
@@ -27,7 +27,7 @@
       title: 'مساعد SARA VIA', sub: 'الرحلات والحجز والدفع بـ Pi', open: 'افتحي المساعد', close: 'إغلاق المساعد', ph: 'اسألي عن الرحلات أو الحجز أو Pi...', send: 'إرسال',
       hi: 'أهلاً بك في SARA VIA. اسأليني عن الرحلات والأسعار، وطريقة الحجز، والدفع بـ Pi، أو التواصل مع الفريق.',
       chips: ['كام سعر رحلة باريس؟', 'ازاي الحجز بيتم؟', 'ازاي أدفع بـ Pi؟', 'إيه هو SARA VIA؟', 'ازاي أتواصل معاكم؟'],
-      show: 'اعرضي الرحلات', browse: 'تصفح كل الرحلات', contactBtn: 'اذهبي إلى التواصل', partnerBtn: 'قدّمي كشريك',
+      greet: 'أهلاً! أنا مساعدك. اسأليني عن الرحلات وPi.', gclose: 'إخفاء', show: 'اعرضي الرحلات', browse: 'تصفح كل الرحلات', contactBtn: 'اذهبي إلى التواصل', partnerBtn: 'قدّمي كشريك',
       pi: 'لربط حساب Pi أو الدفع افتحي SARA VIA داخل متصفح Pi. خارج Pi لا تعمل هذه الأزرار.\n\nعربون تجريبي: 0.1 Pi. الدفع غير مفعّل بعد فلا يُخصم أي مبلغ. الأسعار تجريبية للعرض فقط ولا يتم حجز أي شيء.\n\nلا نطلب أبدًا عبارات استرداد المحفظة أو كلمات المرور أو مفاتيح API.',
       book: 'اختاري رحلة من خانة البحث أو من بطاقات الرحلات، حددي عدد الليالي والضيوف، ثم اضغطي "احجز بـ Pi" وتابعي الخطوات القصيرة.\n\nعربون تجريبي: 0.1 Pi. الدفع غير مفعّل بعد فلا يُخصم أي مبلغ. الأسعار تجريبية للعرض فقط ولا يتم حجز أي شيء.',
       about: (n) => 'SARA VIA منصة سفر عالمية فاخرة تجمع الطيران والفنادق والرحلات البحرية والتجارب وWeb3. تقدري تتصفحي ' + n + ' رحلة تجريبية وتجربي حجزًا تجريبيًا بـ Pi.\n\nهذا عرض تجريبي: الأسعار أمثلة ولا يتم حجز أي شيء.',
@@ -126,7 +126,17 @@
       '#svAsst .sva-form{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(214,181,109,.22)}',
       '#svAsst .sva-form input{flex:1;min-width:0;border-radius:999px;border:1px solid rgba(214,181,109,.3);background:#0b1626;color:#f4eee2;padding:10px 14px;font:inherit;font-size:14px}',
       '#svAsst .sva-form button{border:0;border-radius:999px;padding:0 16px;cursor:pointer;font:600 14px inherit;font-family:inherit;color:#0b1626;background:linear-gradient(135deg,#f0dc9a,#d3b25f)}',
-      '@media (prefers-reduced-motion:reduce){#svAsst .sva-fab{transition:none}}'
+      '#svAsst .sva-fab{position:relative;animation:svaPop .9s cubic-bezier(.34,1.56,.64,1) 1s both}',
+      '#svAsst .sva-fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(240,220,154,.8);opacity:0;animation:svaRing 3.2s ease-out 2.2s 6}',
+      '#svAsst.open .sva-fab::before{animation:none}',
+      '#svAsst .sva-dot{position:absolute;top:2px;inset-inline-end:2px;width:12px;height:12px;border-radius:50%;background:#3ecf8e;border:2px solid #07111f}',
+      '#svAsst .sva-tip{position:absolute;width:max-content;min-width:190px;box-sizing:border-box;inset-inline-end:0;bottom:70px;max-width:min(250px,calc(100vw - 32px));padding:10px 32px 10px 14px;padding-inline:14px 32px;border-radius:16px;border-end-end-radius:4px;background:linear-gradient(135deg,#f6e7b0,#d9bd68);color:#0b1626;font-size:14px;font-weight:600;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none;cursor:pointer;animation:svaTip .5s ease both}',
+      '#svAsst .sva-tip.on{display:block}#svAsst.open .sva-tip{display:none}',
+      '#svAsst .sva-tip button{position:absolute;top:4px;inset-inline-end:6px;border:0;background:none;color:#0b1626;font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}',
+      '@keyframes svaPop{0%{transform:translateY(40px) scale(.4);opacity:0}100%{transform:none;opacity:1}}',
+      '@keyframes svaRing{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(1.7);opacity:0}}',
+      '@keyframes svaTip{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
+      '@media (prefers-reduced-motion:reduce){#svAsst .sva-fab,#svAsst .sva-fab::before,#svAsst .sva-tip{animation:none}#svAsst .sva-fab{transition:none}}'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -173,6 +183,7 @@
     panel.querySelector('.sva-head small').textContent = t.sub;
     panel.querySelector('.sva-x').setAttribute('aria-label', t.close);
     root.querySelector('.sva-fab').setAttribute('aria-label', t.open);
+    root.querySelector('.sva-tt').textContent = t.greet; root.querySelector('.sva-tx').setAttribute('aria-label', t.gclose);
     input.placeholder = t.ph; input.setAttribute('aria-label', t.ph);
     panel.querySelector('.sva-form button').textContent = t.send;
     log.innerHTML = '';
@@ -182,16 +193,19 @@
   function setOpen(v) {
     openState = v;
     root.classList.toggle('open', v);
+    if (v) hideTip();
     root.querySelector('.sva-fab').setAttribute('aria-expanded', v ? 'true' : 'false');
     if (v) setTimeout(() => input.focus(), 50);
   }
+
+  function hideTip() { if (!root) return; const tip = root.querySelector('.sva-tip'); tip.classList.remove('on'); try { sessionStorage.setItem('svaTip', '1'); } catch (_) {} }
 
   function build() {
     if (document.getElementById('svAsst')) return;
     css();
     root = document.createElement('div');
     root.id = 'svAsst';
-    root.innerHTML = '<button type="button" class="sva-fab" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 8h20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H15l-6 5v-5H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="#0b1626"/><circle cx="11" cy="15" r="1.7" fill="#e9d089"/><circle cx="16" cy="15" r="1.7" fill="#e9d089"/><circle cx="21" cy="15" r="1.7" fill="#e9d089"/></svg></button>' +
+    root.innerHTML = '<button type="button" class="sva-fab" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 8h20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H15l-6 5v-5H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="#0b1626"/><circle cx="11" cy="15" r="1.7" fill="#e9d089"/><circle cx="16" cy="15" r="1.7" fill="#e9d089"/><circle cx="21" cy="15" r="1.7" fill="#e9d089"/></svg><span class="sva-dot"></span></button><div class="sva-tip" role="status"><span class="sva-tt"></span><button type="button" class="sva-tx">\u00d7</button></div>' +
       '<div class="sva-panel" role="dialog" aria-modal="false"><div class="sva-head"><div><strong></strong><small></small></div><button type="button" class="sva-x">\u00d7</button></div><div class="sva-log" role="log" aria-live="polite"></div><form class="sva-form"><input type="text" maxlength="200" autocomplete="off"><button type="submit"></button></form></div>';
     document.body.appendChild(root);
     panel = root.querySelector('.sva-panel'); log = root.querySelector('.sva-log'); input = root.querySelector('input');
@@ -206,6 +220,10 @@
     }, true);
     new MutationObserver(reset).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
     reset();
+    root.querySelector('.sva-tx').addEventListener('click', (e) => { e.stopPropagation(); hideTip(); });
+    root.querySelector('.sva-tip').addEventListener('click', () => setOpen(true));
+    let seen = false; try { seen = sessionStorage.getItem('svaTip') === '1'; } catch (_) {}
+    if (!seen) { setTimeout(() => { if (!openState) root.querySelector('.sva-tip').classList.add('on'); }, 2600); setTimeout(hideTip, 15000); }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
