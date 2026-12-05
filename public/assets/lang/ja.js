@@ -62,7 +62,7 @@ window.SARAVIA_LANG.ja = {
   'Explore': '探索', 'Destinations': '目的地', 'About': '会社情報', 'Contact': 'お問い合わせ',
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA. 無断転載を禁じます。',
   'Privacy Policy': 'プライバシーポリシー', 'Terms of Service': '利用規約',
-  'Pi DEMO · WEB3 TRAVEL': 'PI デモ · WEB3 旅行',
+  'Pi DEMO · WEB3 TRAVEL': 'Pi デモ · WEB3 旅行',
   'SARA VIA Home': 'SARA VIA ホーム', 'Main navigation': 'メインナビゲーション', 'Open menu': 'メニューを開く', 'Travel type': '旅行の種類', 'City or airport': '都市または空港', 'Swap locations': '場所を入れ替える', 'Where to?': 'どこへ？',
   'Registered business name': '登録された事業名', 'Tell us about your service, locations and booking capabilities.': 'サービス内容、所在地、予約対応についてお聞かせください。',
   /* Stays & hotels section */
