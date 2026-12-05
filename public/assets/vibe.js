@@ -4,7 +4,7 @@
 
   const UI = {
     en: { title: 'Match your vibe', sub: 'Pick a mood. We suggest where it takes you.', again: 'Pick another vibe', go: 'Explore matches' },
-    ar: { title: 'طابق مزاجك', sub: 'اختر مزاجاً. ونقترح عليك الوجهة المناسبة.', again: 'اختر مزاجاً آخر', go: 'استكشف المطابقات' },
+    ar: { title: 'طابق مزاجك', sub: 'اختر مزاجاً ونقترح عليك الوجهة المناسبة.', again: 'اختر مزاجاً آخر', go: 'استكشف المطابقات' },
     tr: { title: 'Tarzını seç', sub: 'Bir ruh hali seçin, nereye götüreceğini önerelim.', again: 'Başka bir tarz seç', go: 'Eşleşmeleri keşfet' },
     es: { title: 'Encuentra tu vibe', sub: 'Elige un mood. Te sugerimos a dónde te lleva.', again: 'Elige otro vibe', go: 'Explorar coincidencias' },
     de: { title: 'Finde deinen Vibe', sub: 'Wähle eine Stimmung. Wir schlagen dir das Ziel vor.', again: 'Anderen Vibe wählen', go: 'Treffer entdecken' },
