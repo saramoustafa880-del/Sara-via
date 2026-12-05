@@ -5,7 +5,7 @@
 
   const I18N = {
     en: { route: 'Your route', when: 'Date and guests', review: 'Review and search', next: 'Next', back: 'Back', recent: 'Recent searches', ready: 'Ready when you are', need: 'Please add both a departure and a destination.', type: 'Trip type' },
-    ar: { route: 'خط سير رحلتك', when: 'التاريخ والضيوف', review: 'المراجعة والبحث', next: 'التالي', back: 'رجوع', recent: 'عمليات بحث سابقة', ready: 'جاهزين وقت ما تحبي', need: 'من فضلك أضيفي نقطة الانطلاق والوجهة.', type: 'نوع الرحلة' },
+    ar: { route: 'خط سير رحلتك', when: 'التاريخ والضيوف', review: 'المراجعة والبحث', next: 'التالي', back: 'رجوع', recent: 'عمليات بحث سابقة', ready: 'جاهزين وقت ما تحب', need: 'من فضلك أضف نقطة الانطلاق والوجهة.', type: 'نوع الرحلة' },
     tr: { route: 'Rotanız', when: 'Tarih ve misafirler', review: 'İncele ve ara', next: 'İleri', back: 'Geri', recent: 'Son aramalar', ready: 'Hazır olduğunuzda', need: 'Lütfen kalkış ve varış noktası ekleyin.', type: 'Seyahat türü' },
     es: { route: 'Tu ruta', when: 'Fecha y huéspedes', review: 'Revisar y buscar', next: 'Siguiente', back: 'Atrás', recent: 'Búsquedas recientes', ready: 'Cuando estés listo', need: 'Añade un origen y un destino.', type: 'Tipo de viaje' },
     de: { route: 'Ihre Route', when: 'Datum und Gäste', review: 'Prüfen und suchen', next: 'Weiter', back: 'Zurück', recent: 'Letzte Suchen', ready: 'Bereit, wenn Sie es sind', need: 'Bitte Abfahrtsort und Ziel angeben.', type: 'Reiseart' },
