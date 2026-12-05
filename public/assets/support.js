@@ -4,7 +4,7 @@
 
   const UI = {
     en: { kick: 'SUPPORT', title: 'How can we help?', sub: 'Answers, guidance and a direct line to the team.', ask: 'Ask the concierge', trust: 'SARA VIA never asks for wallet seeds, passwords or API keys. Payments run only through the official Pi SDK.' },
-    ar: { kick: 'الدعم', title: 'إزاي نقدر نساعدك؟', sub: 'إجابات وإرشادات وخط مباشر مع الفريق.', ask: 'اسألي الكونسيرج', trust: 'SARA VIA أبداً مش بتطلب سييد المحفظة أو كلمات السر أو مفاتيح API. المدفوعات بتتم بس من خلال Pi SDK الرسمي.' },
+    ar: { kick: 'الدعم', title: 'إزاي نقدر نساعدك؟', sub: 'إجابات وإرشادات وخط مباشر مع الفريق.', ask: 'اسأل الكونسيرج', trust: 'SARA VIA أبداً مش بتطلب سييد المحفظة أو كلمات السر أو مفاتيح API. المدفوعات بتتم بس من خلال Pi SDK الرسمي.' },
     tr: { kick: 'DESTEK', title: 'Size nasıl yardımcı olabiliriz?', sub: 'Yanıtlar, rehberlik ve ekibe doğrudan hat.', ask: "Concierge'e sorun", trust: 'SARA VIA asla cüzdan seed\'i, şifre veya API anahtarı istemez. Ödemeler yalnızca resmi Pi SDK üzerinden yapılır.' },
     es: { kick: 'SOPORTE', title: '¿Cómo podemos ayudarte?', sub: 'Respuestas, orientación y línea directa con el equipo.', ask: 'Preguntar al concierge', trust: 'SARA VIA nunca pide seeds de billetera, contraseñas ni claves API. Los pagos solo se hacen por el Pi SDK oficial.' },
     de: { kick: 'SUPPORT', title: 'Wie können wir helfen?', sub: 'Antworten, Hilfestellung und ein direkter Draht zum Team.', ask: 'Concierge fragen', trust: 'SARA VIA fragt niemals nach Wallet-Seeds, Passwörtern oder API-Schlüsseln. Zahlungen laufen nur über das offizielle Pi SDK.' },
@@ -28,19 +28,19 @@
   const FAQ = [
     { q: { en: 'Is SARA VIA live?', ar: 'هل SARA VIA شغالة فعلاً؟' },
       a: { en: 'SARA VIA is a demo preview today: you can browse, plan and sign in with Pi, and payments are switched off until they are set up.',
-           ar: 'SARA VIA نسخة تجريبية دلوقتي: تقدري تتصفحي وتخططي وتسجلي دخول بـ Pi، والمدفوعات متوقفة لحد ما تتفعّل.' } },
-    { q: { en: 'Do I need Pi to browse?', ar: 'محتاجة Pi عشان أتصفح؟' },
+           ar: 'SARA VIA نسخة تجريبية دلوقتي: تقدر تتصفح وتخطط وتسجل دخول بـ Pi، والمدفوعات متوقفة لحد ما تتفعّل.' } },
+    { q: { en: 'Do I need Pi to browse?', ar: 'محتاج Pi عشان أتصفح؟' },
       a: { en: 'No. Browsing, searching and planning are open to everyone. Pi is only needed for payments and partner applications.',
            ar: 'لأ. التصفح والبحث والتخطيط متاحين للجميع. Pi مطلوب بس للمدفوعات وطلبات الشراكة.' } },
     { q: { en: 'Is my wallet safe here?', ar: 'محفظتي في أمان هنا؟' },
       a: { en: 'Yes. We never ask for seed phrases, passwords or API keys, in any form, ever. Payments happen only inside the official Pi SDK window.',
            ar: 'أيوه. إحنا أبداً مش بنطلب السييد أو كلمات السر أو مفاتيح API، في أي نموذج، أبداً. المدفوعات بتحصل بس جوه نافذة Pi SDK الرسمية.' } },
-    { q: { en: 'How do I become a partner?', ar: 'أبقى شريكة إزاي؟' },
+    { q: { en: 'How do I become a partner?', ar: 'أبقى شريك إزاي؟' },
       a: { en: 'Apply in the Partner section: tell us about your service, and our team reviews every application before integration is enabled.',
-           ar: 'قدمي من قسم الشراكة: حكيلنا عن خدمتك، وفريقنا بيراجع كل طلب قبل ما التكامل يتفعل.' } },
+           ar: 'قدّم من قسم الشراكة: حكيلنا عن خدمتك، وفريقنا بيراجع كل طلب قبل ما التكامل يتفعل.' } },
     { q: { en: 'Which languages does SARA VIA speak?', ar: 'SARA VIA بتتكلم كام لغة؟' },
       a: { en: 'Twenty. Use the language selector in the header, or the language button in the mobile menu, and the whole site follows.',
-           ar: 'عشرين لغة. استخدمي اختيار اللغة في الهيدر، أو زرار اللغة في قائمة الموبايل، والموقع كله بيتحول.' } }
+           ar: 'عشرين لغة. استخدم اختيار اللغة في الهيدر، أو زرار اللغة في قائمة الموبايل، والموقع كله بيتحول.' } }
   ];
 
   const lang = () => (document.documentElement.lang || 'en').split('-')[0];
