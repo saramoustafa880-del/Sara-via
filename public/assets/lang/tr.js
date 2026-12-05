@@ -62,7 +62,7 @@ window.SARAVIA_LANG.tr = {
   'Explore': 'Keşfet', 'Destinations': 'Destinasyonlar', 'About': 'Hakkında', 'Contact': 'İletişim',
   '© 2026 SARA VIA. All rights reserved.': '© 2026 SARA VIA. Tüm hakları saklıdır.',
   'Privacy Policy': 'Gizlilik Politikası', 'Terms of Service': 'Hizmet Şartları',
-  'Pi DEMO · WEB3 TRAVEL': 'PI DEMO · WEB3 SEYAHAT',
+  'Pi DEMO · WEB3 TRAVEL': 'Pi DEMO · WEB3 SEYAHAT',
   'SARA VIA Home': 'SARA VIA Ana Sayfa', 'Main navigation': 'Ana gezinme', 'Open menu': 'Menüyü aç', 'Travel type': 'Seyahat türü', 'City or airport': 'Şehir veya havalimanı', 'Swap locations': 'Konumları değiştir', 'Where to?': 'Nereye?',
   'Registered business name': 'Kayıtlı işletme adı', 'Tell us about your service, locations and booking capabilities.': 'Hizmetiniz, konumlarınız ve rezervasyon olanaklarınız hakkında bilgi verin.',
   /* Stays & hotels section */
