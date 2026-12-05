@@ -1,7 +1,6 @@
 .git
 node_modules
 dist
-docker
 Dockerfile
 .dockerignore
 *.log
